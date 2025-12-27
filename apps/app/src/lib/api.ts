@@ -196,15 +196,40 @@ export const connections = {
   ),
 };
 
+export interface QueryHistoryEntry {
+  id: string;
+  sql: string;
+  status: string;
+  duration_ms?: number;
+  row_count?: number;
+  created_at: string;
+  error?: string;
+}
+
+export interface QueryHistoryResponse {
+  executions: QueryHistoryEntry[];
+  total: number;
+}
+
+export interface QueryExecuteResponse {
+  execution_id: string;
+  status: string;
+  columns: string[];
+  rows: unknown[][];
+  row_count: number;
+  duration_ms?: number;
+  error?: string;
+}
+
 // Queries
 export const queries = {
-  list: () => api.get<Query[]>('/queries'),
-  get: (id: string) => api.get<Query>(`/queries/${id}`),
-  create: (data: Partial<Query>) => api.post<Query>('/queries', data),
+  list: () => api.get<Query[]>('/queries/saved'),
+  get: (id: string) => api.get<Query>(`/queries/saved/${id}`),
+  create: (data: Partial<Query>) => api.post<Query>('/queries/saved', data),
   execute: (connectionId: string, sql: string) =>
-    api.post<QueryExecution>('/queries/execute', { connection_id: connectionId, sql }),
+    api.post<QueryExecuteResponse>('/queries/execute', { connection_id: connectionId, sql }),
   history: (connectionId?: string) =>
-    api.get<QueryExecution[]>(`/queries/history${connectionId ? `?connection_id=${connectionId}` : ''}`),
+    api.get<QueryHistoryResponse>(`/queries/history${connectionId ? `?connection_id=${connectionId}` : ''}`),
 };
 
 // Schema

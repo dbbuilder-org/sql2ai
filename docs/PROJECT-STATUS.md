@@ -1,6 +1,6 @@
 # SQL2.AI Project Status
 
-**Last Updated:** December 27, 2025 (Session 2 - Continued)
+**Last Updated:** December 27, 2025 (Session 3 - Frontend Wiring)
 
 ## Deployment Status
 
@@ -81,8 +81,10 @@
 - [x] Connections list page (wired to API)
 - [x] New connection form (wired to API)
 - [x] Connection test button (wired to API)
-- [ ] Query execution page (needs API wiring)
-- [ ] Schema explorer (needs API wiring)
+- [x] Query execution page (wired to API with real execution)
+- [x] Schema explorer (wired to API with schema extraction)
+- [x] useQueries hook (execute, generate, history)
+- [x] useSchema hook (get, extract)
 - [ ] AI assistant (needs backend API keys)
 - [ ] Dashboard metrics
 
@@ -136,17 +138,19 @@ These must be set manually (sync: false in render.yaml):
 2. Run database migrations on production database (`alembic upgrade head`)
 3. Test connection flow end-to-end
 4. Test query execution flow
+5. Test schema extraction flow
 
-### Phase 2: Wire Remaining Frontend
-1. Wire query execution page to API
-2. Wire schema explorer to API
-3. Add proper error handling and loading states
+### Phase 2: AI Integration
+1. Configure AI API keys in production (OpenAI/Anthropic)
+2. Implement actual AI query generation (currently placeholder)
+3. Implement AI query optimization
+4. Add streaming support for AI responses
 
-### Phase 3: AI Integration
-1. Configure AI API keys in production
-2. Wire up query generation endpoint
-3. Wire up query optimization endpoint
-4. Add streaming support
+### Phase 3: Dashboard & Polish
+1. Implement dashboard metrics (connection count, query stats)
+2. Add proper error toasts/notifications
+3. Improve loading states and animations
+4. Add keyboard shortcuts for query editor
 
 ### Phase 4: MCP & CLI
 1. Implement MCP server
