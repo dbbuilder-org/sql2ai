@@ -82,32 +82,40 @@ export const api = new ApiClient();
 // Type Definitions
 // =============================================================================
 
+export type DatabaseType = 'sqlserver' | 'postgresql' | 'mysql';
+
 export interface Connection {
   id: string;
   name: string;
-  dialect: 'sqlserver' | 'postgresql' | 'mysql' | 'mariadb';
+  description?: string;
+  db_type: DatabaseType;
   host: string;
   port: number;
   database: string;
   username: string;
   environment: 'development' | 'staging' | 'production';
-  ssl_enabled: boolean;
+  tags: Record<string, string>;
   is_active: boolean;
   created_at: string;
   updated_at: string;
   last_connected_at?: string;
+  last_error?: string;
 }
 
 export interface ConnectionCreate {
   name: string;
-  dialect: string;
+  description?: string;
+  db_type: DatabaseType;
   host: string;
   port: number;
   database: string;
   username: string;
   password: string;
   environment?: string;
-  ssl_enabled?: boolean;
+  ssl_mode?: string;
+  trust_server_certificate?: boolean;
+  encrypt?: boolean;
+  tags?: Record<string, string>;
 }
 
 export interface Query {

@@ -12,8 +12,12 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from sql2ai_api.db.session import get_db
 from sql2ai_api.models.query import Query, QueryExecution, QueryStatus
 from sql2ai_api.models.connection import Connection
+from sql2ai_api.services.query import QueryService
 
 router = APIRouter()
+
+# Shared query service instance
+_query_service = QueryService()
 
 
 # Request/Response Models
@@ -231,9 +235,6 @@ async def execute_query(
     db: AsyncSession = Depends(get_db),
 ) -> QueryExecuteResponse:
     """Execute a SQL query against a connection."""
-    import time
-    from uuid import uuid4
-
     # Verify connection exists
     result = await db.execute(
         select(Connection).where(
@@ -249,9 +250,9 @@ async def execute_query(
             detail="Connection not found",
         )
 
-    # TODO: Get tenant_id and user_id from auth context
-    tenant_id = "00000000-0000-0000-0000-000000000000"
-    user_id = "00000000-0000-0000-0000-000000000000"
+    # Get tenant_id and user_id from auth context
+    tenant_id = getattr(http_request.state, "tenant_id", str(connection.tenant_id))
+    user_id = getattr(http_request.state, "user_id", "anonymous")
 
     # Compute SQL hash for tracking
     sql_hash = hashlib.sha256(request.sql.encode()).hexdigest()[:64]
@@ -262,42 +263,54 @@ async def execute_query(
         connection_id=request.connection_id,
         sql=request.sql,
         sql_hash=sql_hash,
-        status=QueryStatus.PENDING,
+        status=QueryStatus.RUNNING,
         executed_by=user_id,
         client_ip=http_request.client.host if http_request.client else None,
         client_user_agent=http_request.headers.get("user-agent"),
+        started_at=datetime.utcnow(),
     )
 
     db.add(execution)
     await db.commit()
     await db.refresh(execution)
 
-    # TODO: Actually execute the query against the target database
-    # This would involve:
-    # 1. Getting credentials from Vault
-    # 2. Building connection to target DB
-    # 3. Executing query with timeout
-    # 4. Streaming results back
+    # Execute the query using QueryService
+    query_result = await _query_service.execute_query(
+        connection=connection,
+        sql=request.sql,
+        user_id=user_id,
+        tenant_id=tenant_id,
+        parameters=request.parameters,
+        max_rows=request.max_rows,
+        timeout_seconds=request.timeout_seconds,
+    )
 
-    start_time = time.time()
-
-    # Placeholder response
-    execution.status = QueryStatus.COMPLETED
-    execution.started_at = datetime.utcnow()
+    # Update execution record
     execution.completed_at = datetime.utcnow()
-    execution.duration_ms = (time.time() - start_time) * 1000
-    execution.result_row_count = 0
-    execution.result_preview = {"columns": [], "sample_rows": []}
+    execution.duration_ms = query_result.duration_ms
+
+    if query_result.success:
+        execution.status = QueryStatus.COMPLETED
+        execution.result_row_count = query_result.row_count
+        execution.rows_affected = query_result.rows_affected
+        execution.result_preview = {
+            "columns": query_result.columns,
+            "sample_rows": query_result.rows[:10] if query_result.rows else [],
+        }
+    else:
+        execution.status = QueryStatus.FAILED
+        execution.error_message = query_result.error
 
     await db.commit()
 
     return QueryExecuteResponse(
-        execution_id=execution.id,
+        execution_id=str(execution.id),
         status=execution.status,
-        columns=[],
-        rows=[],
-        row_count=0,
-        duration_ms=execution.duration_ms,
+        columns=query_result.columns,
+        rows=query_result.rows,
+        row_count=query_result.row_count if query_result.row_count >= 0 else len(query_result.rows),
+        duration_ms=query_result.duration_ms,
+        error=query_result.error,
     )
 
 
@@ -320,6 +333,7 @@ async def explain_query(
 @router.post("/validate", response_model=QueryValidateResponse)
 async def validate_query(
     request: QueryValidateRequest,
+    http_request: Request,
     db: AsyncSession = Depends(get_db),
 ) -> QueryValidateResponse:
     """Validate SQL syntax and semantics."""
@@ -338,13 +352,22 @@ async def validate_query(
             detail="Connection not found",
         )
 
-    # TODO: Implement actual validation
-    # This would involve parsing the SQL and checking syntax
+    # Get tenant_id and user_id from auth context
+    tenant_id = getattr(http_request.state, "tenant_id", str(connection.tenant_id))
+    user_id = getattr(http_request.state, "user_id", "anonymous")
+
+    # Validate using QueryService
+    is_valid, errors, warnings = await _query_service.validate_query(
+        connection=connection,
+        sql=request.sql,
+        user_id=user_id,
+        tenant_id=tenant_id,
+    )
 
     return QueryValidateResponse(
-        valid=True,
-        errors=[],
-        warnings=[],
+        valid=is_valid,
+        errors=errors,
+        warnings=warnings,
     )
 
 

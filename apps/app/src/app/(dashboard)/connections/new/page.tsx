@@ -7,48 +7,53 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { ArrowLeft, Database, CheckCircle2, Loader2, XCircle } from 'lucide-react';
-
-type DatabaseType = 'sqlserver' | 'postgresql';
+import { useCreateConnection } from '@/hooks/useConnections';
+import { connections, type DatabaseType } from '@/lib/api';
 
 interface ConnectionForm {
   name: string;
-  type: DatabaseType;
+  db_type: DatabaseType;
   host: string;
   port: string;
   database: string;
   username: string;
   password: string;
   ssl: boolean;
+  trust_server_certificate: boolean;
 }
 
 const initialForm: ConnectionForm = {
   name: '',
-  type: 'sqlserver',
+  db_type: 'sqlserver',
   host: '',
   port: '',
   database: '',
   username: '',
   password: '',
   ssl: false,
+  trust_server_certificate: true,
 };
 
 const defaultPorts: Record<DatabaseType, string> = {
   sqlserver: '1433',
   postgresql: '5432',
+  mysql: '3306',
 };
 
 export default function NewConnectionPage() {
   const router = useRouter();
   const [form, setForm] = useState<ConnectionForm>(initialForm);
   const [testing, setTesting] = useState(false);
-  const [testResult, setTestResult] = useState<'success' | 'error' | null>(null);
-  const [saving, setSaving] = useState(false);
+  const [testResult, setTestResult] = useState<{ success: boolean; message?: string } | null>(null);
+  const [error, setError] = useState<string | null>(null);
 
-  const handleTypeChange = (type: DatabaseType) => {
+  const createConnection = useCreateConnection();
+
+  const handleTypeChange = (db_type: DatabaseType) => {
     setForm((prev) => ({
       ...prev,
-      type,
-      port: prev.port || defaultPorts[type],
+      db_type,
+      port: prev.port || defaultPorts[db_type],
     }));
     setTestResult(null);
   };
@@ -56,27 +61,67 @@ export default function NewConnectionPage() {
   const handleInputChange = (field: keyof ConnectionForm, value: string | boolean) => {
     setForm((prev) => ({ ...prev, [field]: value }));
     setTestResult(null);
+    setError(null);
   };
 
   const handleTest = async () => {
     setTesting(true);
     setTestResult(null);
+    setError(null);
 
-    // Simulate API call
-    await new Promise((resolve) => setTimeout(resolve, 2000));
+    try {
+      // First create a temporary connection to test
+      const testData = {
+        name: form.name || 'Test Connection',
+        db_type: form.db_type,
+        host: form.host,
+        port: parseInt(form.port || defaultPorts[form.db_type], 10),
+        database: form.database,
+        username: form.username,
+        password: form.password,
+        trust_server_certificate: form.trust_server_certificate,
+        encrypt: form.ssl,
+      };
 
-    // Mock result
-    setTestResult(Math.random() > 0.3 ? 'success' : 'error');
-    setTesting(false);
+      // Create the connection first, then test it
+      const conn = await connections.create(testData);
+      const result = await connections.test(conn.id);
+      setTestResult(result);
+
+      // If test failed, delete the connection
+      if (!result.success) {
+        await connections.delete(conn.id);
+      }
+    } catch (err) {
+      setTestResult({ success: false, message: err instanceof Error ? err.message : 'Test failed' });
+    } finally {
+      setTesting(false);
+    }
   };
 
   const handleSave = async () => {
-    setSaving(true);
+    setError(null);
 
-    // Simulate API call
-    await new Promise((resolve) => setTimeout(resolve, 1000));
+    const createData = {
+      name: form.name,
+      db_type: form.db_type,
+      host: form.host,
+      port: parseInt(form.port || defaultPorts[form.db_type], 10),
+      database: form.database,
+      username: form.username,
+      password: form.password,
+      trust_server_certificate: form.trust_server_certificate,
+      encrypt: form.ssl,
+    };
 
-    router.push('/connections');
+    createConnection.mutate(createData, {
+      onSuccess: () => {
+        router.push('/connections');
+      },
+      onError: (err) => {
+        setError(err instanceof Error ? err.message : 'Failed to create connection');
+      },
+    });
   };
 
   return (
@@ -94,6 +139,18 @@ export default function NewConnectionPage() {
         </div>
       </div>
 
+      {/* Error Display */}
+      {error && (
+        <Card className="border-red-200 bg-red-50">
+          <CardContent className="pt-4">
+            <div className="flex items-center gap-2 text-red-600">
+              <XCircle className="h-4 w-4" />
+              <span className="text-sm">{error}</span>
+            </div>
+          </CardContent>
+        </Card>
+      )}
+
       {/* Database Type Selection */}
       <Card>
         <CardHeader>
@@ -105,7 +162,7 @@ export default function NewConnectionPage() {
             <button
               onClick={() => handleTypeChange('sqlserver')}
               className={`p-4 rounded-lg border-2 transition-colors ${
-                form.type === 'sqlserver'
+                form.db_type === 'sqlserver'
                   ? 'border-sqlserver bg-sqlserver/5'
                   : 'border-border hover:border-sqlserver/50'
               }`}
@@ -124,7 +181,7 @@ export default function NewConnectionPage() {
             <button
               onClick={() => handleTypeChange('postgresql')}
               className={`p-4 rounded-lg border-2 transition-colors ${
-                form.type === 'postgresql'
+                form.db_type === 'postgresql'
                   ? 'border-postgresql bg-postgresql/5'
                   : 'border-border hover:border-postgresql/50'
               }`}
@@ -171,7 +228,7 @@ export default function NewConnectionPage() {
             <div className="space-y-2">
               <label className="text-sm font-medium">Port</label>
               <Input
-                placeholder={defaultPorts[form.type]}
+                placeholder={defaultPorts[form.db_type]}
                 value={form.port}
                 onChange={(e) => handleInputChange('port', e.target.value)}
               />
@@ -245,17 +302,17 @@ export default function NewConnectionPage() {
               )}
             </Button>
 
-            {testResult === 'success' && (
+            {testResult?.success && (
               <div className="flex items-center gap-2 text-green-600">
                 <CheckCircle2 className="h-4 w-4" />
                 <span className="text-sm">Connection successful!</span>
               </div>
             )}
 
-            {testResult === 'error' && (
+            {testResult && !testResult.success && (
               <div className="flex items-center gap-2 text-red-600">
                 <XCircle className="h-4 w-4" />
-                <span className="text-sm">Connection failed. Check your settings.</span>
+                <span className="text-sm">{testResult.message || 'Connection failed. Check your settings.'}</span>
               </div>
             )}
           </div>
@@ -269,9 +326,9 @@ export default function NewConnectionPage() {
         </Link>
         <Button
           onClick={handleSave}
-          disabled={saving || !form.name || !form.host || !form.database}
+          disabled={createConnection.isPending || !form.name || !form.host || !form.database || !form.username || !form.password}
         >
-          {saving ? (
+          {createConnection.isPending ? (
             <>
               <Loader2 className="mr-2 h-4 w-4 animate-spin" />
               Saving...

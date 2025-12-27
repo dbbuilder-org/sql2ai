@@ -9,77 +9,108 @@ import {
   Database,
   Plus,
   Search,
-  MoreVertical,
   CheckCircle2,
   XCircle,
   Clock,
-  Trash2,
-  Edit,
   RefreshCw,
+  Loader2,
 } from 'lucide-react';
+import { useConnections, useTestConnection, useDeleteConnection } from '@/hooks/useConnections';
+import type { Connection, DatabaseType } from '@/lib/api';
 
-// Mock data - will be replaced with API calls
-const connections = [
-  {
-    id: '1',
-    name: 'Production',
-    type: 'sqlserver',
-    host: 'prod-db.example.com',
-    database: 'app_production',
-    status: 'connected',
-    lastUsed: '2 minutes ago',
-    queriesCount: 1247,
-  },
-  {
-    id: '2',
-    name: 'Analytics',
-    type: 'postgresql',
-    host: 'analytics.example.com',
-    database: 'analytics',
-    status: 'connected',
-    lastUsed: '15 minutes ago',
-    queriesCount: 432,
-  },
-  {
-    id: '3',
-    name: 'Development',
-    type: 'sqlserver',
-    host: 'localhost',
-    database: 'app_dev',
-    status: 'error',
-    lastUsed: '1 hour ago',
-    queriesCount: 89,
-  },
-];
-
-function getStatusIcon(status: string) {
-  switch (status) {
-    case 'connected':
-      return <CheckCircle2 className="h-4 w-4 text-green-500" />;
-    case 'error':
-      return <XCircle className="h-4 w-4 text-red-500" />;
-    default:
-      return <Clock className="h-4 w-4 text-yellow-500" />;
+function getStatusIcon(isActive: boolean, lastError?: string) {
+  if (lastError) {
+    return <XCircle className="h-4 w-4 text-red-500" />;
   }
+  if (isActive) {
+    return <CheckCircle2 className="h-4 w-4 text-green-500" />;
+  }
+  return <Clock className="h-4 w-4 text-yellow-500" />;
 }
 
-function getTypeIcon(type: string) {
-  const color = type === 'sqlserver' ? 'text-sqlserver' : 'text-postgresql';
+function getTypeIcon(db_type: DatabaseType) {
+  const color = db_type === 'sqlserver' ? 'text-sqlserver' : 'text-postgresql';
   return (
-    <div className={`h-10 w-10 rounded-lg flex items-center justify-center ${type === 'sqlserver' ? 'bg-sqlserver/10' : 'bg-postgresql/10'}`}>
+    <div className={`h-10 w-10 rounded-lg flex items-center justify-center ${db_type === 'sqlserver' ? 'bg-sqlserver/10' : 'bg-postgresql/10'}`}>
       <Database className={`h-5 w-5 ${color}`} />
     </div>
   );
 }
 
+function getTypeName(db_type: DatabaseType) {
+  switch (db_type) {
+    case 'sqlserver':
+      return 'SQL Server';
+    case 'postgresql':
+      return 'PostgreSQL';
+    case 'mysql':
+      return 'MySQL';
+    default:
+      return db_type;
+  }
+}
+
+function formatDate(dateString?: string) {
+  if (!dateString) return 'Never';
+  const date = new Date(dateString);
+  const now = new Date();
+  const diffMs = now.getTime() - date.getTime();
+  const diffMins = Math.floor(diffMs / 60000);
+
+  if (diffMins < 1) return 'Just now';
+  if (diffMins < 60) return `${diffMins} minutes ago`;
+
+  const diffHours = Math.floor(diffMins / 60);
+  if (diffHours < 24) return `${diffHours} hours ago`;
+
+  const diffDays = Math.floor(diffHours / 24);
+  if (diffDays < 7) return `${diffDays} days ago`;
+
+  return date.toLocaleDateString();
+}
+
 export default function ConnectionsPage() {
   const [searchQuery, setSearchQuery] = useState('');
+  const { data: connectionsList, isLoading, error, refetch } = useConnections();
+  const testConnection = useTestConnection();
+  const deleteConnection = useDeleteConnection();
 
+  const connections = connectionsList || [];
   const filteredConnections = connections.filter(
     (conn) =>
       conn.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
       conn.host.toLowerCase().includes(searchQuery.toLowerCase())
   );
+
+  const handleTest = (id: string) => {
+    testConnection.mutate(id);
+  };
+
+  if (isLoading) {
+    return (
+      <div className="flex items-center justify-center py-12">
+        <Loader2 className="h-8 w-8 animate-spin text-muted-foreground" />
+      </div>
+    );
+  }
+
+  if (error) {
+    return (
+      <Card className="border-red-200">
+        <CardContent className="flex flex-col items-center justify-center py-12">
+          <XCircle className="h-12 w-12 text-red-500 mb-4" />
+          <h3 className="text-lg font-medium mb-2">Failed to load connections</h3>
+          <p className="text-muted-foreground text-center mb-4">
+            {error instanceof Error ? error.message : 'An error occurred'}
+          </p>
+          <Button onClick={() => refetch()}>
+            <RefreshCw className="mr-2 h-4 w-4" />
+            Retry
+          </Button>
+        </CardContent>
+      </Card>
+    );
+  }
 
   return (
     <div className="space-y-6">
@@ -114,16 +145,16 @@ export default function ConnectionsPage() {
           <Card key={connection.id} className="hover:border-primary/50 transition-colors">
             <CardHeader className="flex flex-row items-start justify-between space-y-0">
               <div className="flex items-center gap-3">
-                {getTypeIcon(connection.type)}
+                {getTypeIcon(connection.db_type)}
                 <div>
                   <CardTitle className="text-base">{connection.name}</CardTitle>
                   <CardDescription className="text-xs">
-                    {connection.type === 'sqlserver' ? 'SQL Server' : 'PostgreSQL'}
+                    {getTypeName(connection.db_type)}
                   </CardDescription>
                 </div>
               </div>
               <div className="flex items-center gap-1">
-                {getStatusIcon(connection.status)}
+                {getStatusIcon(connection.is_active, connection.last_error)}
               </div>
             </CardHeader>
             <CardContent>
@@ -137,8 +168,7 @@ export default function ConnectionsPage() {
                   <span className="font-mono">{connection.database}</span>
                 </div>
                 <div className="flex items-center justify-between text-xs text-muted-foreground">
-                  <span>Last used: {connection.lastUsed}</span>
-                  <span>{connection.queriesCount} queries</span>
+                  <span>Last used: {formatDate(connection.last_connected_at)}</span>
                 </div>
 
                 <div className="flex items-center gap-2 pt-2 border-t">
@@ -152,8 +182,14 @@ export default function ConnectionsPage() {
                       Schema
                     </Button>
                   </Link>
-                  <Button variant="ghost" size="icon" className="h-8 w-8">
-                    <RefreshCw className="h-4 w-4" />
+                  <Button
+                    variant="ghost"
+                    size="icon"
+                    className="h-8 w-8"
+                    onClick={() => handleTest(connection.id)}
+                    disabled={testConnection.isPending}
+                  >
+                    <RefreshCw className={`h-4 w-4 ${testConnection.isPending ? 'animate-spin' : ''}`} />
                   </Button>
                 </div>
               </div>
