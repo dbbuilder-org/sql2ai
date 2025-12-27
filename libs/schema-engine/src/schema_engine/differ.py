@@ -4,7 +4,7 @@ from typing import Any, Optional
 
 import structlog
 
-from models import (
+from .models import (
     ColumnInfo,
     DatabaseSchema,
     DiffItem,

@@ -9,7 +9,7 @@ from uuid import uuid4
 
 import structlog
 
-from models import (
+from .models import (
     ColumnInfo,
     DatabaseSchema,
     DataType,

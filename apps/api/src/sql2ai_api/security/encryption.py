@@ -420,13 +420,19 @@ class TenantKeyManager:
 class EncryptionService:
     """High-level encryption service for credential management."""
 
-    def __init__(self, key_manager: TenantKeyManager):
+    def __init__(self, key_manager: Optional[TenantKeyManager] = None):
         """Initialize encryption service.
 
         Args:
-            key_manager: Tenant key manager instance
+            key_manager: Tenant key manager instance. If not provided,
+                        uses a LocalKeyProvider for development.
         """
-        self._key_manager = key_manager
+        if key_manager is None:
+            # Create a simple local key manager for dev/simple use
+            provider = LocalKeyProvider()
+            self._key_manager = TenantKeyManager(provider)
+        else:
+            self._key_manager = key_manager
 
     def _create_fernet(self, dek: bytes) -> Fernet:
         """Create Fernet instance from DEK."""
@@ -489,6 +495,52 @@ class EncryptionService:
         plaintext = fernet.decrypt(ciphertext)
 
         return plaintext.decode()
+
+    async def encrypt_for_tenant(self, tenant_id: str, plaintext: str) -> dict:
+        """Encrypt a value for a tenant, returning dict suitable for storage.
+
+        This is a convenience method for the ConnectionService pattern.
+
+        Args:
+            tenant_id: Tenant identifier
+            plaintext: The value to encrypt
+
+        Returns:
+            Dict with ciphertext, encrypted_dek, key_version, salt
+        """
+        credential = await self.encrypt(plaintext, tenant_id)
+        return {
+            "ciphertext": credential.ciphertext,
+            "encrypted_dek": credential.encrypted_dek,
+            "key_version": credential.key_version,
+            "salt": credential.salt,
+        }
+
+    async def decrypt_for_tenant(
+        self, tenant_id: str, ciphertext: str, encrypted_dek: str
+    ) -> str:
+        """Decrypt a value for a tenant.
+
+        This is a convenience method for the ConnectionService pattern.
+
+        Args:
+            tenant_id: Tenant identifier
+            ciphertext: The encrypted value
+            encrypted_dek: The encrypted DEK
+
+        Returns:
+            Decrypted plaintext
+        """
+        # Create a minimal credential object for decryption
+        credential = EncryptedCredential(
+            ciphertext=ciphertext,
+            encrypted_dek=encrypted_dek,
+            key_version=1,
+            tenant_id=tenant_id,
+            salt="",
+            encrypted_at=datetime.now(timezone.utc),
+        )
+        return await self.decrypt(credential)
 
 
 class CredentialManager:

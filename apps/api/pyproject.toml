@@ -19,8 +19,12 @@ dependencies = [
     "uvicorn[standard]>=0.27.0",
     "python-multipart>=0.0.6",
 
-    # Shared library (installed separately in Docker)
+    # Local libraries (installed separately in Docker)
     # "sql2ai-shared",
+    # "schema-engine",
+
+    # Database drivers for schema extraction
+    "psycopg2-binary>=2.9.9",
 
     # Validation
     "pydantic>=2.5.0",

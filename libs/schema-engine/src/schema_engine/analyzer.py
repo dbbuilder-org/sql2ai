@@ -6,7 +6,7 @@ from typing import Optional
 
 import structlog
 
-from models import (
+from .models import (
     ColumnInfo,
     DatabaseSchema,
     TableInfo,

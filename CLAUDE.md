@@ -1,136 +1,135 @@
-# SQL2.AI Project Notes
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+## Project Overview
+
+SQL2.AI is an AI-driven database development platform built on the principle: **Data models drive objects, not the reverse.** The platform prioritizes database-first development where schema is the source of truth.
 
 ## Architecture
 
-- **Monorepo:** NX workspace with npm workspaces
-- **API:** FastAPI (Python 3.11) at `apps/api/`
-- **App:** Next.js 14 at `apps/app/`
-- **Shared:** Python utilities at `libs/shared/`
+**Monorepo:** NX workspace with npm workspaces
+- **apps/api/** - FastAPI (Python 3.11) backend service
+- **apps/app/** - Next.js 14 SaaS dashboard (Clerk auth, Radix UI, TanStack Query)
+- **apps/site/** - Marketing site (Next.js)
+- **libs/shared/** - Python shared utilities
+- **packages/** - Publishable packages (sql2ai-mcp, sql2ai-sdk, sql2ai-cli)
 
-## Deployment (Render.com)
+## Common Commands
 
-### Services
-- **sql2ai-api:** Docker-based FastAPI service (https://sql2ai-api.onrender.com)
-- **sql2ai-app:** Node.js Next.js service (https://sql2ai-app.onrender.com)
-- **sql2ai-db:** PostgreSQL (basic-256mb plan, Oregon region)
-
-### Environment Variables
-- API uses `SQL2AI_` prefix for all env vars
-- `SQL2AI_CORS_ORIGINS` must be JSON array format: `'["https://app.sql2.ai","https://sql2.ai","http://localhost:3000"]'`
-  - Pydantic-settings expects JSON for List types, NOT comma-separated strings
-- `SQL2AI_DATABASE_URL` is transformed at startup for asyncpg compatibility
-- Secrets (sync: false in render.yaml) must be set manually in Render dashboard:
-  - `SQL2AI_CLERK_SECRET_KEY`
-  - `SQL2AI_CLERK_PUBLISHABLE_KEY`
-  - `SQL2AI_OPENAI_API_KEY`
-  - `SQL2AI_ANTHROPIC_API_KEY`
-  - `SQL2AI_STRIPE_SECRET_KEY`
-  - `SQL2AI_STRIPE_WEBHOOK_SECRET`
-  - `SQL2AI_SENTRY_DSN`
-
-### Build Commands
-- API: Docker build from `apps/api/Dockerfile`
-- App: `npm ci --include=dev && ./node_modules/.bin/nx build @sql2ai/app --configuration=production`
-  - **Important:** `--include=dev` is required because NX is in devDependencies and Render sets NODE_ENV=production
-
-### API Endpoints
-- `/` - API info (public)
-- `/health` - Health check with dependency status (public)
-- `/ready` - Kubernetes readiness probe (public)
-- `/api/billing/pricing` - Public pricing info
-- All other `/api/*` routes require Clerk JWT authentication
-
-## Deployment Issues & Fixes (December 2025)
-
-### 1. Pydantic-Settings List Parsing
-**Error:** `SettingsError: error parsing value for field "CORS_ORIGINS"`
-**Fix:** Use JSON array format in render.yaml, not comma-separated strings
-
-### 2. Database URL for asyncpg
-**Error:** `The asyncio extension requires an async driver`
-**Fix:** Transform URL in `start.sh`:
+### Development
 ```bash
-export SQL2AI_DATABASE_URL=$(echo "$SQL2AI_DATABASE_URL" | sed 's|^postgres://|postgresql+asyncpg://|')
-```
-
-### 3. SQLAlchemy Reserved Attribute
-**Error:** `Attribute name 'metadata' is reserved when using the Declarative API`
-**Fix:** Renamed `metadata` column to `extra_data` in `AuditLog` model
-
-### 4. Alembic Async Migration URL
-**Error:** `The loaded 'psycopg2' is not async`
-**Fix:** Updated `alembic/env.py` to properly transform URL to use `postgresql+asyncpg://`
-
-### 5. Missing External Libraries
-**Error:** `ModuleNotFoundError: No module named 'models'` (orchestrator router)
-**Fix:** Made external library routers optional in `routers/__init__.py` and `main.py`
-- Optional routers: orchestrator, migrator, optimize, compliance, writer, codereview, version
-- These depend on libs not copied to Docker container
-
-### 6. Auth Middleware Parameter
-**Error:** `create_auth_middleware() got an unexpected keyword argument 'excluded_paths'`
-**Fix:** Removed unsupported parameter - excluded paths are hardcoded in middleware
-
-### 7. ULID Package Compatibility
-**Error:** `TypeError: MemoryView.__init__() missing 1 required positional argument`
-**Fix:** Replaced `ulid-py` with built-in `uuid.uuid4()` for request IDs
-
-### 8. Auth Middleware HTTPException
-**Error:** 500 errors instead of 401 for unauthenticated requests
-**Fix:** Return `JSONResponse` directly instead of raising `HTTPException` in middleware
-
-### 9. NX Build - devDependencies
-**Error:** `./node_modules/.bin/nx: No such file or directory`
-**Fix:** Use `npm ci --include=dev` to install devDependencies (Render sets NODE_ENV=production)
-
-### 10. Hatchling README Requirement
-**Error:** `OSError: Readme file does not exist: README.md`
-**Fix:** Create README.md in both `libs/shared/` and `apps/api/`, update Dockerfile to COPY README.md
-
-## Development
-
-### Running Locally
-```bash
-# API
+# API (FastAPI)
 cd apps/api && uvicorn sql2ai_api.main:app --reload
 
-# App
+# App (Next.js on port 3001)
 npx nx serve @sql2ai/app
+
+# Site
+npx nx serve site
 ```
 
-### Testing Builds Locally
+### Building
 ```bash
-# App
-npm ci && ./node_modules/.bin/nx build @sql2ai/app --configuration=production
+# App (production)
+npm ci && npx nx build @sql2ai/app --configuration=production
 
 # API Docker
 docker build -f apps/api/Dockerfile -t sql2ai-api .
 ```
 
-### Testing API
+### Testing
 ```bash
-# Health check
-curl https://sql2ai-api.onrender.com/health
+# API tests
+cd apps/api && pytest
 
-# Root
-curl https://sql2ai-api.onrender.com/
+# Single test file
+cd apps/api && pytest tests/test_schemas.py -v
 
-# Authenticated endpoint (will return 401 without token)
-curl https://sql2ai-api.onrender.com/api/schemas
+# App type checking
+cd apps/app && npm run type-check
 ```
 
-## Git Commits (Deployment Session)
+### Linting
+```bash
+# TypeScript/ESLint
+npx nx lint @sql2ai/app
 
-1. `234dc78` - Add PostgreSQL database to Render blueprint
-2. `213b3fb` - Fix Render build failures (README.md, NX build command)
-3. `274231b` - Fix API Docker build errors (PROJECT_ROOT, README)
-4. `3db04dd` - Fix Dockerfile to copy README.md for hatchling build
-5. `af67508` - Fix build configuration (workspace names, NX project name, devtools)
-6. `58175ae` - Fix CORS_ORIGINS format for pydantic-settings
-7. `a578cb1` - Transform DATABASE_URL for asyncpg compatibility
-8. `a1b6cd5` - Rename metadata column to extra_data in AuditLog model
-9. `ee95a1c` - Fix alembic async migrations to use asyncpg driver
-10. `676140e` - Make external library routers optional for Docker deployment
-11. `da82c87` - Fix auth middleware - remove unsupported excluded_paths param
-12. `3beed13` - Replace ulid-py with uuid for request IDs
-13. `b85c11f` - Fix auth middleware to return JSONResponse instead of HTTPException
+# Python (ruff)
+cd apps/api && ruff check src/
+
+# Python formatting
+cd apps/api && ruff format src/
+```
+
+### Database Migrations
+```bash
+cd apps/api
+alembic upgrade head           # Apply migrations
+alembic revision --autogenerate -m "description"  # Create migration
+```
+
+## API Structure
+
+The FastAPI app lives in `apps/api/src/sql2ai_api/`:
+- `main.py` - Application entry point with lifespan management
+- `config.py` - Settings using pydantic-settings
+- `routers/` - API route handlers
+- `models/` - SQLAlchemy ORM models
+- `services/` - Business logic layer
+- `middleware/auth.py` - Clerk JWT authentication
+
+Public endpoints: `/`, `/health`, `/ready`, `/api/billing/pricing`
+All other `/api/*` routes require Clerk JWT authentication.
+
+## Key Technical Constraints
+
+### Python/FastAPI
+- All env vars use `SQL2AI_` prefix
+- List env vars must be JSON format: `'["a","b"]'` (pydantic-settings requirement)
+- Database URLs must use `postgresql+asyncpg://` scheme (not `postgres://`)
+- Never use `metadata` as column name (SQLAlchemy reserved)
+- Use async/await for all database operations
+
+### Next.js
+- Use Zod for runtime validation
+- Server components by default
+- Strict TypeScript (no `any`)
+
+### SQL Generation
+- Always prefer set-based operations over cursors
+- Include transaction context comments in generated SQL
+- Never generate ORM-first migrations
+
+## Deployment (Render.com)
+
+Services:
+- **sql2ai-api** - Docker FastAPI at https://sql2ai-api.onrender.com
+- **sql2ai-app** - Next.js at https://sql2ai-app.onrender.com
+- **sql2ai-db** - PostgreSQL
+
+Build notes:
+- App build requires `npm ci --include=dev` (NX is in devDependencies)
+- API start script transforms `DATABASE_URL` from `postgres://` to `postgresql+asyncpg://`
+- Secrets must be set manually in Render dashboard (sync: false in render.yaml)
+
+## Known Issues Reference
+
+| Error | Fix |
+|-------|-----|
+| `SettingsError: error parsing value for field "CORS_ORIGINS"` | Use JSON array format, not comma-separated |
+| `The asyncio extension requires an async driver` | Use `postgresql+asyncpg://` URL scheme |
+| `Attribute name 'metadata' is reserved` | Rename column to `extra_data` |
+| `./node_modules/.bin/nx: No such file` | Use `npm ci --include=dev` |
+
+## Project Status
+
+See `docs/PROJECT-STATUS.md` for current implementation state, deployment status, and next steps.
+
+See `docs/IMPLEMENTATION-PLAN.md` for the full MVP implementation plan covering:
+- MCP Server
+- CLI Tool
+- Frontend Application (Phase C)
+- Authentication Layer (Phase B)
+- Schema/Metadata Engine (Phase D)
+- AI Features Integration (Phase A)
