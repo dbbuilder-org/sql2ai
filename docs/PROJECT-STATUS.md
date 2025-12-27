@@ -1,6 +1,6 @@
 # SQL2.AI Project Status
 
-**Last Updated:** December 27, 2025 (Session 2)
+**Last Updated:** December 27, 2025 (Session 2 - Continued)
 
 ## Deployment Status
 
@@ -69,17 +69,21 @@
 - [x] Connection CRUD endpoints (fully implemented)
 - [x] Schema extraction service (inline + optional schema_engine)
 - [x] Encryption service for credential storage
+- [x] Query execution service (PostgreSQL + SQL Server)
+- [x] Query validation (EXPLAIN/SET PARSEONLY)
+- [x] Execution plan retrieval
 - [ ] Database schema populated (migrations need to run on prod DB)
 - [ ] Clerk webhook handlers (structure exists, needs testing)
 - [ ] Redis caching (not configured in production)
 - [ ] AI provider integration (keys not configured in production)
-- [ ] Query execution against user databases
 
 #### App
-- [ ] Connection test flow (UI exists, needs backend)
-- [ ] Query execution (UI exists, needs backend)
-- [ ] Schema explorer (UI exists, needs backend)
-- [ ] AI assistant (UI exists, needs backend)
+- [x] Connections list page (wired to API)
+- [x] New connection form (wired to API)
+- [x] Connection test button (wired to API)
+- [ ] Query execution page (needs API wiring)
+- [ ] Schema explorer (needs API wiring)
+- [ ] AI assistant (needs backend API keys)
 - [ ] Dashboard metrics
 
 ### Not Started
@@ -127,24 +131,22 @@ These must be set manually (sync: false in render.yaml):
 
 ## Next Steps Priority
 
-### Phase 1: Core Backend Functionality
+### Phase 1: Deploy & Test (NEXT)
 1. Configure production secrets in Render dashboard
-2. Run database migrations on production database
-3. Implement and test connection CRUD endpoints
-4. Implement schema extraction (PostgreSQL first)
-5. Implement query execution
+2. Run database migrations on production database (`alembic upgrade head`)
+3. Test connection flow end-to-end
+4. Test query execution flow
 
-### Phase 2: AI Integration
+### Phase 2: Wire Remaining Frontend
+1. Wire query execution page to API
+2. Wire schema explorer to API
+3. Add proper error handling and loading states
+
+### Phase 3: AI Integration
 1. Configure AI API keys in production
 2. Wire up query generation endpoint
 3. Wire up query optimization endpoint
 4. Add streaming support
-
-### Phase 3: Frontend Polish
-1. Connect frontend to backend APIs
-2. Test full connection flow
-3. Test query execution flow
-4. Test schema exploration
 
 ### Phase 4: MCP & CLI
 1. Implement MCP server
@@ -153,8 +155,10 @@ These must be set manually (sync: false in render.yaml):
 
 ## Git Status
 - Branch: main
-- Last commit: `4b4436b` - Document deployment issues and fixes from December 2025 session
-- Clean working tree
+- Recent commits:
+  - `443b0d1` - Implement query execution and wire frontend to backend
+  - `92ad5e7` - Add schema-engine library and enhance API services
+  - `4b4436b` - Document deployment issues and fixes from December 2025 session
 
 ## Recent Deployment Fixes (December 2025)
 See CLAUDE.md for the 10 issues resolved during initial deployment:
