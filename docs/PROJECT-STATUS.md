@@ -116,20 +116,19 @@
 
 ## Environment Configuration
 
-### Production Secrets Needed in Render
-These must be set manually (sync: false in render.yaml):
-- [ ] `SQL2AI_CLERK_SECRET_KEY` - For API auth
-- [ ] `SQL2AI_CLERK_PUBLISHABLE_KEY` - For API auth
-- [ ] `SQL2AI_OPENAI_API_KEY` - For AI features
-- [ ] `SQL2AI_ANTHROPIC_API_KEY` - For AI features
-- [ ] `SQL2AI_STRIPE_SECRET_KEY` - For billing
-- [ ] `SQL2AI_STRIPE_WEBHOOK_SECRET` - For billing webhooks
-- [ ] `SQL2AI_SENTRY_DSN` - For error tracking
-
-### Currently Configured
+### Production Secrets (Configured in Render)
+- [x] `SQL2AI_CLERK_SECRET_KEY` - For API auth
+- [x] `SQL2AI_CLERK_PUBLISHABLE_KEY` - For API auth
+- [x] `SQL2AI_OPENAI_API_KEY` - For AI features
+- [x] `SQL2AI_SENTRY_DSN` - For error tracking
 - [x] `SQL2AI_DATABASE_URL` - PostgreSQL connection (auto from Render)
 - [x] `SQL2AI_CORS_ORIGINS` - JSON array format
 - [x] `SQL2AI_ENVIRONMENT` - production
+
+### Not Yet Configured
+- [ ] `SQL2AI_ANTHROPIC_API_KEY` - For AI features (optional, OpenAI configured)
+- [ ] `SQL2AI_STRIPE_SECRET_KEY` - For billing (Phase 5)
+- [ ] `SQL2AI_STRIPE_WEBHOOK_SECRET` - For billing webhooks (Phase 5)
 
 ## Next Steps Priority
 
