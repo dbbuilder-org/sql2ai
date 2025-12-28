@@ -17,16 +17,26 @@ from sql2ai_api.security.encryption import EncryptionService
 logger = structlog.get_logger()
 
 # Try to import schema_engine library for enhanced functionality
-_schema_engine_path = Path(__file__).parents[6] / "libs" / "schema-engine" / "src"
-if _schema_engine_path.exists():
-    sys.path.insert(0, str(_schema_engine_path))
-
+# This is optional - the library may not be available in Docker containers
+SCHEMA_ENGINE_AVAILABLE = False
 try:
-    from schema_engine import SchemaAnalyzer, SchemaDiffer
-    SCHEMA_ENGINE_AVAILABLE = True
-    logger.info("schema_engine_available", path=str(_schema_engine_path))
-except ImportError:
-    SCHEMA_ENGINE_AVAILABLE = False
+    # Try different possible paths for the schema_engine library
+    # In development: navigate up from services/ to repo root
+    # In Docker: the library isn't available (that's fine)
+    for parent_levels in [6, 5, 4, 3]:
+        try:
+            _schema_engine_path = Path(__file__).parents[parent_levels] / "libs" / "schema-engine" / "src"
+            if _schema_engine_path.exists():
+                sys.path.insert(0, str(_schema_engine_path))
+                from schema_engine import SchemaAnalyzer, SchemaDiffer
+                SCHEMA_ENGINE_AVAILABLE = True
+                logger.info("schema_engine_available", path=str(_schema_engine_path))
+                break
+        except (IndexError, ImportError):
+            continue
+except Exception:
+    # Schema engine not available - that's fine, we have inline implementations
+    pass
 
 
 class SchemaService:
