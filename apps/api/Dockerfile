@@ -50,7 +50,8 @@ RUN uv pip install \
     httpx>=0.26.0 \
     ulid-py>=1.1.0 \
     psycopg2-binary>=2.9.0 \
-    cryptography>=42.0.0
+    cryptography>=42.0.0 \
+    sentry-sdk[fastapi]>=1.40.0
 
 # ===========================================
 # Runtime Stage
