@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { CurrentYear } from './CurrentYear';
 
 const footerLinks = {
   product: [
@@ -11,7 +12,6 @@ const footerLinks = {
     { name: 'Documentation', href: '/docs' },
     { name: 'Blog', href: '/blog' },
     { name: 'API Reference', href: '/docs/api' },
-    { name: 'Status', href: 'https://status.sql2.ai' },
   ],
   company: [
     { name: 'About', href: '/about' },
@@ -153,7 +153,7 @@ export function Footer(): JSX.Element {
           <div className="flex flex-col md:flex-row justify-between items-center gap-4">
             <div className="flex flex-col md:flex-row items-center gap-2 md:gap-4">
               <p className="text-small text-text-muted">
-                &copy; {new Date().getFullYear()} SQL2.AI. All rights reserved.
+                &copy; <CurrentYear /> SQL2.AI. All rights reserved.
               </p>
               <span className="text-xs text-text-muted/50">
                 {process.env.NEXT_PUBLIC_RENDER_GIT_COMMIT?.slice(0, 7) || 'dev'}

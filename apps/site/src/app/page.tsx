@@ -99,7 +99,7 @@ export default function HomePage(): JSX.Element {
         title="Ready to Master Your Database?"
         description="Start optimizing your SQL Server and PostgreSQL databases with AI-powered insights. Free for individual developers."
         primaryCTA={{ text: 'Start Free Trial', href: '/signup' }}
-        secondaryCTA={{ text: 'Watch Demo', href: '/demo' }}
+        secondaryCTA={{ text: 'Request a Demo', href: '/contact/' }}
       />
     </>
   );

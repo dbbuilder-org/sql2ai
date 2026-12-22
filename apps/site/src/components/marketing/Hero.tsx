@@ -81,9 +81,9 @@ export function Hero(): JSX.Element {
               </Link>
             </Button>
             <Button asChild size="xl" variant="secondary">
-              <Link href="/demo" className="group">
+              <Link href="/contact/" className="group">
                 <Play className="w-5 h-5" />
-                Watch Demo
+                Request a Demo
               </Link>
             </Button>
           </motion.div>
