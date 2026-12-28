@@ -12,7 +12,7 @@ export default function PrivacyPage(): JSX.Element {
   return (
     <DraftLegalPage title="Privacy Policy">
       <p>
-        This policy describes how <mark>ServiceVisionAI, LLC, doing business as ServiceVision</mark> (&ldquo;SQL2.AI,&rdquo;
+        This policy describes how <mark>DBBuilder, Inc., doing business as ServiceVision</mark> (&ldquo;SQL2.AI,&rdquo;
         &ldquo;we&rdquo;) handles information collected through the website sql2.ai. <mark>The SQL2.AI application and
         its handling of database connections and customer data will be covered by a separate policy.</mark>
       </p>
