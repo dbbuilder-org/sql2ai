@@ -28,7 +28,7 @@ export default function MonitorPage() {
               <Link href="/contact" className="btn-primary">
                 Get Started
               </Link>
-              <Link href="/docs/monitor" className="btn-secondary">
+              <Link href="/docs/" className="btn-secondary">
                 View Documentation
               </Link>
             </div>

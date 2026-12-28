@@ -382,7 +382,7 @@ brew install sql2ai`}</code>
       <CTASection
         title="Ready to Automate Your Database Workflow?"
         description="Install SQL CLI and bring SQL2.AI to your terminal in seconds."
-        primaryCTA={{ text: 'Get Started', href: '/docs/cli' }}
+        primaryCTA={{ text: 'Get Started', href: '/docs/' }}
         secondaryCTA={{ text: 'View All Features', href: '/features/' }}
       />
     </>

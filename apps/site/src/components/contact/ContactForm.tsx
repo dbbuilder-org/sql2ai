@@ -46,17 +46,18 @@ export function ContactForm() {
         body: JSON.stringify(formData),
       });
 
-      const data = await response.json();
+      const data = await response.json().catch(() => null);
 
-      if (!response.ok) {
-        throw new Error(data.error || 'Failed to send message');
+      if (!response.ok || !data) {
+        throw new Error(data?.error || 'Failed to send message');
       }
 
       setStatus('success');
       setFormData(initialFormData);
     } catch (error) {
       setStatus('error');
-      setErrorMessage(error instanceof Error ? error.message : 'An unexpected error occurred');
+      const detail = error instanceof Error ? error.message : 'An unexpected error occurred';
+      setErrorMessage(`${detail}. Please email us at info@servicevision.net instead.`);
     }
   };
 
