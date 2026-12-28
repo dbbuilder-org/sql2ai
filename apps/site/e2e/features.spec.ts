@@ -67,9 +67,9 @@ test.describe('Individual Feature Pages', () => {
     { path: '/features/comply', title: 'SQL Comply' },
   ];
 
-  for (const module of modulePages) {
-    test(`should load ${module.title} page`, async ({ page }) => {
-      await page.goto(module.path);
+  for (const modulePage of modulePages) {
+    test(`should load ${modulePage.title} page`, async ({ page }) => {
+      await page.goto(modulePage.path);
       await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
     });
   }
