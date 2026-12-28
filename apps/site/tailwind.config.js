@@ -10,6 +10,12 @@ module.exports = {
   darkMode: 'class',
   theme: {
     extend: {
+      // Lighter text-only shades of the platform colors: as text on their tinted backgrounds the brand colors
+      // reach about 3:1 (WCAG AA needs 4.5:1). Backgrounds, borders and gradients keep the brand colors.
+      textColor: {
+        postgresql: '#6088a9',
+        sqlserver: '#d85a59',
+      },
       colors: {
         // Background layers
         bg: {
@@ -28,7 +34,7 @@ module.exports = {
         text: {
           primary: '#fafafa',
           secondary: '#a1a1aa',
-          muted: '#71717a',
+          muted: '#88888f', // was #71717a (zinc-500): under 4.5:1 on every dark background
           disabled: '#52525b',
         },
         // Primary action color
