@@ -1,0 +1,93 @@
+# sql2.ai site: open decisions (December 28, 2026)
+
+Owner: this repository (product decisions, IDs `SQL2-`). Brand facts (entity, domains, footer) belong to corp-plan.
+Ordered by what each one blocks. Recommendations never apply by default.
+
+## SQL2-1. Merge PR #1 (same question as NEEDS-CHRIS 3.2)
+
+**Background:** https://github.com/dbbuilder-org/sql2ai/pull/1 fixes sql2.ai's localhost share image, the 404s on
+/privacy, /terms, /security and /demo, the missing robots.txt and sitemap, and the 2025 copyright year. The legal pages
+are noindex drafts with every unconfirmed fact highlighted, the same pattern startupvision.net merged on December 21.
+Merging deploys sql2.ai. CI's Frontend Lint fails on `main` too (see PR #3 below); the build was verified locally.
+
+- A. Merge now with the draft legal pages (fixes the live 404s and share previews today)
+- B. Hold until Jerry reviews the legal text (the 404s stay until then)
+
+**Recommended: A.** It matches startupvision.net.
+**Blocks:** sql2.ai's 404s, share previews and sitemap (tracker S04-04); PR #2 is stacked on it.
+**After yes:** mark #1 ready, merge, Render deploys; I check it with curl (10 minutes).
+
+- [ ] A
+- [ ] B
+
+## SQL2-2. Where should the contact form send submissions?
+
+**Background:** the form on /contact/ posts to `/api/contact`, a Next.js route that can't run on a static export
+hosted as a Render static site. Live, the POST returns an empty 200, the form shows an error, and no message reaches
+anyone (checked December 21, 2026). The page's `info@servicevision.net` link still works. The shared standard
+(gtm-bible OPERATIONS-STACK, FireProof, MeetingProof) is a per-site `/api/lead` route that writes to Attio and sends a
+notification email.
+
+- A. Move sql2.ai to Vercel, like the other brand sites, and use the standard `/api/lead` (Attio plus Resend, honeypot,
+  never-lose-a-lead logging). Symmetric. Needs a Vercel project, DNS change and env vars (Chris, about 30 minutes) and
+  an Attio key for this brand
+- B. Stay on Render and post the form to a lead endpoint on `sql2ai-api` (FastAPI). No hosting move, but it's a second
+  pattern to maintain, and that service currently returns 503
+- C. Remove the form and keep only the email link (5 minutes; loses the structured fields)
+
+**Recommended: A.** It's the shared standard; B is an exception with ongoing cost.
+**Blocks:** every inbound lead from sql2.ai.
+**After yes:** A: I build `/api/lead` on a branch once the Vercel project exists (about 2 hours plus review).
+
+- [ ] A
+- [ ] B
+- [ ] C
+
+## SQL2-3. Where should "Start Free Trial", /signup and /login go?
+
+**Background:** the header on every page links "Log in" to /login and "Start Free" to /signup, and 29 other files (home, features, pricing, the hero, pricing table and closing call to action) also link to /signup. Neither page
+exists on sql2.ai (404). The app (https://sql2ai-app.onrender.com) returned 503 on December 21 and 28, 2026, and has
+no custom domain.
+
+- A. Until the app is live, point them to /contact/ as "Request early access" (honest; keeps the call to action)
+- B. Point them to the app's URL now (sends visitors to a 503 today)
+- C. Remove the trial buttons and Log in until the app launches
+
+**Recommended: A.**
+**Blocks:** the main call to action on every page.
+**After yes:** one small PR stacked on #2 (30 minutes).
+
+- [ ] A
+- [ ] B
+- [ ] C
+
+## SQL2-4. Demo button: /contact/ or /book (from PR #1)
+
+**Background:** no demo video exists, so PR #1 points "Request a Demo" to /contact/. The shared standard is `/book`, a
+307 to the brand's Microsoft Bookings page (Bible decision 13). sql2.ai has no Bookings page, and a Render static
+site's redirects are set in its dashboard.
+
+- A. Keep /contact/ until a Bookings page exists
+- B. Create a SQL2.AI Bookings page and the `/book` redirect now (Chris, about 15 minutes)
+
+**Recommended: B when convenient, A until then.**
+**Blocks:** /book symmetry for sql2.ai.
+**After yes:** B: a follow-up PR points the button at /book.
+
+- [ ] A
+- [ ] B
+
+## SQL2-5. Footer status link (from PR #1)
+
+**Background:** status.sql2.ai has no DNS, so PR #1 removes the link. The tracker's status-page step (Better Stack)
+triggers at first paying customers.
+
+- A. Leave it removed until a status page exists
+- B. Build the status page and DNS now (about 30 minutes, plus cost)
+
+**Recommended: A.**
+**Blocks:** nothing now.
+**After yes:** A: nothing.
+
+- [ ] A
+- [ ] B
