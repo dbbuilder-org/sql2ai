@@ -118,3 +118,26 @@ which works and is already on the live contact page, but corp-plan says it isn't
   it (d7032e3).
 - Brand spelling "SQL2.ai" vs "SQL2.AI": corp-plan's CP-13, waiting on Chris (recommended: SQL2.AI). The site stays as
   it is until he answers.
+
+## SQL2-7. How should sql2.ai fix its color-contrast failures?
+
+**Background:** PR #3 made the site's E2E tests run for the first time (52 pass). The 3 accessibility scans fail on
+real WCAG AA contrast problems on the home, features and pricing pages (axe-core, December 28, 2026). Examples: white on
+the primary blue buttons at 3.67:1 and the site-wide muted gray at 3.65 to 4.1:1, where AA needs 4.5:1. Draft PR #4
+fixes the muted gray and the PostgreSQL/SQL Server text colors. Still open: the primary buttons, primary blue as small
+text, the violet and teal accents, and faded muted text. The brand-system playbook calls for a WCAG token check on
+every family site.
+
+- A. Finish the fix in PR #4: darker blue (#2563eb) behind white button text, lighter blue (#60a5fa) for blue text,
+  lighter text shades of the accents, no faded body text. The site looks the same, slightly crisper (about 2 hours,
+  screenshots before and after)
+- B. Merge PR #3 with the 3 accessibility tests marked "fixme" until a design pass (CI goes green; the defects stay)
+- C. Leave both as drafts for now (CI stays red, as it is on main today)
+
+**Recommended: A.** It fixes a real accessibility gap with minimal visual change, and CI then protects the site.
+**Blocks:** a green CI on the site (PR #3) and the accessibility statement in the tracker.
+**After yes:** A: I finish PR #4, attach screenshots and rerun E2E (about 2 hours).
+
+- [ ] A
+- [ ] B
+- [ ] C
