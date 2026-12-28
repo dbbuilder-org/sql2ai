@@ -65,3 +65,7 @@ packages
 tmp
 temp
 apps/site/.env.local
+
+# Playwright output
+test-results/
+playwright-report/
