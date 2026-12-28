@@ -7,13 +7,13 @@ test.describe('Home Page', () => {
 
   test('should display the hero section', async ({ page }) => {
     // Check main headline
-    await expect(page.getByRole('heading', { level: 1 }).first()).toBeVisible();
-    await expect(page.getByText('Database Development').first()).toBeVisible();
-    await expect(page.getByText('Powered by AI').first()).toBeVisible();
+    await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+    await expect(page.locator('main').getByText('Database Development').first()).toBeVisible();
+    await expect(page.locator('main').getByText('Powered by AI').first()).toBeVisible();
   });
 
   test('should display the announcement badge', async ({ page }) => {
-    await expect(page.getByText('Now with Claude MCP Integration').first()).toBeVisible();
+    await expect(page.locator('main').getByText('Now with Claude MCP Integration').first()).toBeVisible();
   });
 
   test('should have CTA buttons', async ({ page }) => {
@@ -25,16 +25,16 @@ test.describe('Home Page', () => {
   });
 
   test('should display platform badges', async ({ page }) => {
-    await expect(page.getByText('PostgreSQL').first()).toBeVisible();
-    await expect(page.getByText('SQL Server').first()).toBeVisible();
-    await expect(page.getByText('Azure SQL').first()).toBeVisible();
+    await expect(page.locator('main').getByText('PostgreSQL').first()).toBeVisible();
+    await expect(page.locator('main').getByText('SQL Server').first()).toBeVisible();
+    await expect(page.locator('main').getByText('Azure SQL').first()).toBeVisible();
   });
 
   test('should display stats', async ({ page }) => {
-    await expect(page.getByText('26+').first()).toBeVisible();
-    await expect(page.getByText('AI Modules').first()).toBeVisible();
-    await expect(page.getByText('10x').first()).toBeVisible();
-    await expect(page.getByText('Faster Development').first()).toBeVisible();
+    await expect(page.locator('main').getByText('26+').first()).toBeVisible();
+    await expect(page.locator('main').getByText('AI Modules').first()).toBeVisible();
+    await expect(page.locator('main').getByText('10x').first()).toBeVisible();
+    await expect(page.locator('main').getByText('Faster Development').first()).toBeVisible();
   });
 
   test('should navigate to features page', async ({ page }) => {

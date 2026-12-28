@@ -40,7 +40,7 @@ export default defineConfig({
   // Serve the production static export (built by `nx build site --configuration=production`), the same files
   // Render serves. apps/site has no package.json, so `npm run dev` never started a server.
   webServer: {
-    command: `python3 -m http.server ${port} --directory ../../dist/apps/site/.next`,
+    command: `python3 e2e/static-server.py ${port} ../../dist/apps/site/.next`,
     url: `http://localhost:${port}`,
     reuseExistingServer: !process.env.CI,
     timeout: 120 * 1000,

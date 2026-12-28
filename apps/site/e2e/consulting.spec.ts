@@ -35,6 +35,6 @@ test.describe('Consulting Page', () => {
 
   test('should display engagement process', async ({ page }) => {
     // Look for process/phase sections
-    await expect(page.getByText(/Discovery|Assessment|Phase/i).first()).toBeVisible();
+    await expect(page.locator('main').getByText(/Discovery|Assessment|Phase/i).first()).toBeVisible();
   });
 });
