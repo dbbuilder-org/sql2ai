@@ -57,7 +57,7 @@ export function ContactForm() {
     } catch (error) {
       setStatus('error');
       const detail = error instanceof Error ? error.message : 'An unexpected error occurred';
-      setErrorMessage(`${detail}. Please email us at info@servicevision.net instead.`);
+      setErrorMessage(`${detail.replace(/\.$/, '')}. Please email us at info@servicevision.net instead.`);
     }
   };
 

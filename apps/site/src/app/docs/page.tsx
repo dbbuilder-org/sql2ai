@@ -357,7 +357,7 @@ Full report saved to ./sql2ai-report.html`
           </div>
 
           <div className="max-w-sm mx-auto">
-            <Link href="/contact/" className="card p-6 text-center hover:border-border-emphasis transition-colors">
+            <Link href="/contact/" className="card block p-6 text-center hover:border-border-emphasis transition-colors">
               <div className="w-12 h-12 rounded-lg bg-bg-elevated flex items-center justify-center mx-auto mb-4">
                 <svg className="w-6 h-6 text-text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
