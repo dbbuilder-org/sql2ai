@@ -14,8 +14,8 @@ export default function TermsPage(): JSX.Element {
     <DraftLegalPage title="Terms of Service">
       <p>
         These terms cover your use of the website sql2.ai (the &ldquo;site&rdquo;), operated by{' '}
-        <mark>ServiceVisionAI, LLC, doing business as ServiceVision</mark> (&ldquo;SQL2.AI,&rdquo; &ldquo;we&rdquo;). By
-        using the site, you agree to them.
+        <mark>ServiceVisionAI, LLC, doing business as ServiceVision</mark> (&ldquo;SQL2.AI,&rdquo; &ldquo;we&rdquo;).{' '}
+        <mark>By using the site, you agree to them.</mark>
       </p>
 
       <h2>The site is information, not a subscription</h2>

@@ -20,15 +20,11 @@ export default function PrivacyPage(): JSX.Element {
       <h2>Information we collect</h2>
       <ul>
         <li>
-          <strong>Contact form.</strong> When you submit the contact form, we receive your name, email address, subject,
-          message and area of interest, and your company if you provide it.
+          <strong>Contact form.</strong> <mark>When you submit the contact form, we receive your name, email address,
+          subject, message and area of interest, and your company if you provide it.</mark>
         </li>
         <li>
           <strong>Email.</strong> If you email us directly, we receive the contents of your message and your email address.
-        </li>
-        <li>
-          <strong>Error reports.</strong> <mark>The site uses Sentry to record errors that occur in your browser. An error
-          report can include your browser and device type, the page you were on and your IP address.</mark>
         </li>
         <li>
           <strong>Technical logs.</strong> Our hosting and network providers process your IP address and request details
@@ -41,30 +37,28 @@ export default function PrivacyPage(): JSX.Element {
 
       <h2>How we use it</h2>
       <p>
-        We use contact information to reply to your inquiry. We use error reports and logs to keep the site working and
-        secure. <mark>We do not sell personal information.</mark>
+        We use contact information to reply to your inquiry. We use logs to keep the site working and secure. <mark>We do not sell personal information.</mark>
       </p>
 
       <h2>Service providers</h2>
       <p>We share information with service providers only as needed to run the site:</p>
       <ul>
         <li>Render, which hosts the site.</li>
-        <li>Cloudflare, which delivers and protects the site.</li>
-        <li>Resend, which delivers contact form emails.</li>
+        <li>Cloudflare, which provides the site&apos;s DNS.</li>
         <li>
-          <mark>Sentry, which records errors.</mark>
+          <mark>Resend, which delivers contact form emails.</mark>
         </li>
       </ul>
 
       <h2>Retention</h2>
       <p>
-        <mark>Retention periods for contact form submissions, emails and error reports to be confirmed.</mark>
+        <mark>Retention periods for contact form submissions and emails to be confirmed.</mark>
       </p>
 
       <h2>Your choices and rights</h2>
       <p>
-        You can ask us to access, correct or delete the personal information we hold about you by contacting us at the
-        address below. <mark>Rights under specific state or national laws, and how we verify requests, to be confirmed by
+        <mark>You can ask us to access, correct or delete the personal information we hold about you by contacting us at
+        the address below.</mark> <mark>Rights under specific state or national laws, and how we verify requests, to be confirmed by
         counsel.</mark>
       </p>
 

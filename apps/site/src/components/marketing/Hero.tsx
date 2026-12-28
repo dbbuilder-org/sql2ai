@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { motion } from 'framer-motion';
-import { ArrowRight, Play, Sparkles, Zap } from 'lucide-react';
+import { ArrowRight, MessageSquare, Sparkles, Zap } from 'lucide-react';
 import { Button, Badge, GradientText, GlowOrb } from '../ui';
 
 export function Hero(): JSX.Element {
@@ -82,7 +82,7 @@ export function Hero(): JSX.Element {
             </Button>
             <Button asChild size="xl" variant="secondary">
               <Link href="/contact/" className="group">
-                <Play className="w-5 h-5" />
+                <MessageSquare className="w-5 h-5" />
                 Request a Demo
               </Link>
             </Button>
