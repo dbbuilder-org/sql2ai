@@ -14,7 +14,7 @@ export default function SecurityPage(): JSX.Element {
       <h2>Reporting a vulnerability</h2>
       <p>
         If you believe you have found a security issue in sql2.ai or the SQL2.AI software, please email{' '}
-        <mark>security@servicevision.net</mark>. Include a description of the issue, the steps to reproduce it and the
+        <mark>info@servicevision.net</mark>. Include a description of the issue, the steps to reproduce it and the
         URLs or versions affected.
       </p>
       <p>

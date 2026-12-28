@@ -28,7 +28,7 @@ export default function PrivacyPage(): JSX.Element {
         </li>
         <li>
           <strong>Technical logs.</strong> Our hosting and network providers process your IP address and request details
-          to deliver the site and protect it from abuse.
+          to deliver the site. <mark>They also use it to protect the site from abuse.</mark>
         </li>
       </ul>
       <p>
@@ -37,14 +37,20 @@ export default function PrivacyPage(): JSX.Element {
 
       <h2>How we use it</h2>
       <p>
-        We use contact information to reply to your inquiry. We use logs to keep the site working and secure. <mark>We do not sell personal information.</mark>
+        <mark>We use contact information to reply to your inquiry. We use logs to keep the site working and secure.</mark>{' '}
+        <mark>We do not sell personal information.</mark>
       </p>
 
       <h2>Service providers</h2>
-      <p>We share information with service providers only as needed to run the site:</p>
+      <p>
+        <mark>We share information with service providers only as needed to run the site:</mark>
+      </p>
       <ul>
         <li>Render, which hosts the site.</li>
-        <li>Cloudflare, which provides the site&apos;s DNS.</li>
+        <li>Cloudflare, which provides the site&apos;s DNS and delivers its traffic.</li>
+        <li>
+          <mark>Microsoft 365, which hosts the email account that receives messages sent to us.</mark>
+        </li>
         <li>
           <mark>Resend, which delivers contact form emails.</mark>
         </li>
@@ -68,7 +74,9 @@ export default function PrivacyPage(): JSX.Element {
       </p>
 
       <h2>Changes</h2>
-      <p>We will post any changes to this policy on this page and update the effective date.</p>
+      <p>
+        <mark>We will post any changes to this policy on this page and update the effective date.</mark>
+      </p>
 
       <h2>Contact</h2>
       <p>

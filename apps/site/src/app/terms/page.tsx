@@ -33,12 +33,14 @@ export default function TermsPage(): JSX.Element {
 
       <h2>Acceptable use</h2>
       <p>
-        Don&apos;t misuse the site: don&apos;t interfere with its operation, try to gain unauthorized access, or submit
-        false or harmful information through its forms.
+        <mark>Don&apos;t misuse the site: don&apos;t interfere with its operation, try to gain unauthorized access, or
+        submit false or harmful information through its forms.</mark>
       </p>
 
       <h2>Links to other sites</h2>
-      <p>The site links to other sites. Those sites have their own terms.</p>
+      <p>
+        <mark>The site links to other sites. Those sites have their own terms.</mark>
+      </p>
 
       <h2>Disclaimers and limitation of liability</h2>
       <p>
@@ -56,7 +58,9 @@ export default function TermsPage(): JSX.Element {
       </p>
 
       <h2>Changes</h2>
-      <p>We may update these terms by posting a new version on this page with a new effective date.</p>
+      <p>
+        <mark>We may update these terms by posting a new version on this page with a new effective date.</mark>
+      </p>
 
       <h2>Contact</h2>
       <p>
