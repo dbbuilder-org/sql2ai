@@ -7,7 +7,7 @@ test.describe('Consulting Page', () => {
 
   test('should display consulting hero', async ({ page }) => {
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
-    await expect(page.getByText(/Database Consulting/i)).toBeVisible();
+    await expect(page.getByRole('heading', { level: 1 })).toContainText(/AI, Databases & Compliance/);
   });
 
   test('should display service offerings', async ({ page }) => {

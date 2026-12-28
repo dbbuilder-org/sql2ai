@@ -6,9 +6,9 @@ test.describe('Features Page', () => {
   });
 
   test('should display the features hero', async ({ page }) => {
-    await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
-    await expect(page.getByText('8 Integrated Modules')).toBeVisible();
-    await expect(page.getByText('Complete Database')).toBeVisible();
+    await expect(page.getByRole('heading', { level: 1 }).first()).toBeVisible();
+    await expect(page.getByText('8 Integrated Modules').first()).toBeVisible();
+    await expect(page.getByText('Complete Database').first()).toBeVisible();
   });
 
   test('should display module navigation chips', async ({ page }) => {
@@ -21,9 +21,9 @@ test.describe('Features Page', () => {
 
   test('should display module cards', async ({ page }) => {
     // Check for some module cards
-    await expect(page.getByText('SQL Monitor')).toBeVisible();
-    await expect(page.getByText('SQL Orchestrate')).toBeVisible();
-    await expect(page.getByText('SQL Optimize')).toBeVisible();
+    await expect(page.getByText('SQL Monitor').first()).toBeVisible();
+    await expect(page.getByText('SQL Orchestrate').first()).toBeVisible();
+    await expect(page.getByText('SQL Optimize').first()).toBeVisible();
   });
 
   test('should navigate to individual module page', async ({ page }) => {
@@ -32,26 +32,26 @@ test.describe('Features Page', () => {
   });
 
   test('should display database-first philosophy section', async ({ page }) => {
-    await expect(page.getByText('Database-First Philosophy')).toBeVisible();
-    await expect(page.getByText('Traditional Approach')).toBeVisible();
-    await expect(page.getByText('SQL2.AI Approach')).toBeVisible();
+    await expect(page.getByText('Database-First Philosophy').first()).toBeVisible();
+    await expect(page.getByText('Traditional Approach').first()).toBeVisible();
+    await expect(page.getByText('SQL2.AI Approach').first()).toBeVisible();
   });
 
   test('should display integration section', async ({ page }) => {
-    await expect(page.getByText('Works With Your Stack')).toBeVisible();
-    await expect(page.getByText('Databases')).toBeVisible();
-    await expect(page.getByText('IDEs')).toBeVisible();
+    await expect(page.getByText('Works With Your Stack').first()).toBeVisible();
+    await expect(page.getByText('Databases').first()).toBeVisible();
+    await expect(page.getByText('IDEs').first()).toBeVisible();
   });
 
   test('should display compliance badges', async ({ page }) => {
-    await expect(page.getByText('Enterprise Compliance Ready')).toBeVisible();
-    await expect(page.getByText('SOC 2')).toBeVisible();
-    await expect(page.getByText('HIPAA')).toBeVisible();
-    await expect(page.getByText('PCI-DSS')).toBeVisible();
+    await expect(page.getByText('Enterprise Compliance Ready').first()).toBeVisible();
+    await expect(page.getByText('SOC 2').first()).toBeVisible();
+    await expect(page.getByText('HIPAA').first()).toBeVisible();
+    await expect(page.getByText('PCI-DSS').first()).toBeVisible();
   });
 
   test('should have CTA section', async ({ page }) => {
-    await expect(page.getByText('Ready to Transform Your Database Workflow?')).toBeVisible();
+    await expect(page.getByText('Ready to Transform Your Database Workflow?').first()).toBeVisible();
   });
 });
 
@@ -70,7 +70,7 @@ test.describe('Individual Feature Pages', () => {
   for (const modulePage of modulePages) {
     test(`should load ${modulePage.title} page`, async ({ page }) => {
       await page.goto(modulePage.path);
-      await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+      await expect(page.getByRole('heading', { level: 1 }).first()).toBeVisible();
     });
   }
 });

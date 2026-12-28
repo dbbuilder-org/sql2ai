@@ -7,7 +7,7 @@ test.describe('Site Navigation', () => {
     for (const url of pages) {
       await page.goto(url);
       await expect(page.locator('header')).toBeVisible();
-      await expect(page.getByRole('link', { name: /SQL2\.AI/i })).toBeVisible();
+      await expect(page.getByRole('link', { name: /SQL2\.AI/i }).first()).toBeVisible();
     }
   });
 
@@ -41,7 +41,7 @@ test.describe('Site Navigation', () => {
 test.describe('404 Page', () => {
   test('should display 404 for non-existent pages', async ({ page }) => {
     await page.goto('/non-existent-page-12345');
-    await expect(page.getByText(/404|not found/i)).toBeVisible();
+    await expect(page.getByText(/404|not found/i).first()).toBeVisible();
   });
 
   test('should have link back to home', async ({ page }) => {
