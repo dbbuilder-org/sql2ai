@@ -91,3 +91,30 @@ triggers at first paying customers.
 
 - [ ] A
 - [ ] B
+
+## SQL2-6. Which contact address the draft legal and security pages show until sql2.ai mail exists
+
+**Background:** corp-plan's registry gives sql2.ai the aliases hello@, info@, security@ and privacy@sql2.ai, all going to
+the hub inbox (hello@compliancevia.com). sql2.ai has no MX record yet (checked December 28, 2026), so those addresses
+bounce today, and setting them up belongs to the mail rollout. The drafts in PR #1 show info@servicevision.net (marked),
+which works and is already on the live contact page, but corp-plan says it isn't the standard.
+
+- A. Keep info@servicevision.net (marked) until the sql2.ai aliases are live, then switch (works today)
+- B. Switch the pages to security@sql2.ai and privacy@sql2.ai now, and merge only after the mail rollout makes them live
+  (symmetric, but delays the 404 fixes)
+- C. Show no address, only the contact form (which doesn't deliver; see SQL2-2)
+
+**Recommended: A** (the symmetric addresses as soon as they work).
+**Blocks:** SQL2-1 (merging PR #1).
+**After yes:** A: nothing now; a one-line PR when the aliases work. B: I change the pages now (10 minutes).
+
+- [ ] A
+- [ ] B
+- [ ] C
+
+## Answered elsewhere (December 28, 2026)
+
+- Operator name: corp-plan's registry gives "DBBuilder, Inc., doing business as ServiceVision" for sql2ai. PR #1 uses
+  it (d7032e3).
+- Brand spelling "SQL2.ai" vs "SQL2.AI": corp-plan's CP-13, waiting on Chris (recommended: SQL2.AI). The site stays as
+  it is until he answers.
