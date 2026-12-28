@@ -5,6 +5,7 @@ import { DatabaseDialectProvider } from '../contexts/DatabaseDialectContext';
 import './globals.css';
 
 export const metadata: Metadata = {
+  metadataBase: new URL('https://sql2.ai'),
   title: {
     default: 'SQL2.AI - AI-Driven Database Development',
     template: '%s | SQL2.AI',
