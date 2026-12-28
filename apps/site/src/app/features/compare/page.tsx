@@ -28,7 +28,7 @@ export default function ComparePage() {
               <Link href="/contact" className="btn-primary">
                 Get Started
               </Link>
-              <Link href="/docs/compare" className="btn-secondary">
+              <Link href="/docs/" className="btn-secondary">
                 View Documentation
               </Link>
             </div>
