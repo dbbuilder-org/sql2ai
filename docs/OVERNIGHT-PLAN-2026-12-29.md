@@ -9,9 +9,9 @@ Brief: `/Users/admin/.claude/ccm-briefs/2026-12-29-overnight-run.md`. Started at
 
 | # | Item | Needs Chris? | Status |
 |---|---|---|---|
-| 1 | CP-13: SQL2.AI → SQL2.ai on every page, the logo text, titles and the share image. Draft PR stacked on #2 (the stack carries the footer and legal-page copy) | No (GO) | **Opened:** [#5](https://github.com/dbbuilder-org/sql2ai/pull/5), 9fff16a; tsc clean; build and E2E wait for the load |
-| 2 | Independent adversarial review of item 1's head | No | |
-| 3 | CP-12: Lato on sql2.ai, after the F-4 change merges (FAMILY-BRAND.md belongs to the ComplianceProof session; corp-plan will send the PR number) | No (GO, waits on ComplianceProof) | Waiting |
+| 1 | CP-13: SQL2.AI → SQL2.ai on every page, the logo text, titles and the share image. Draft PR stacked on #2 (the stack carries the footer and legal-page copy) | No (GO) | **Opened:** [#5](https://github.com/dbbuilder-org/sql2ai/pull/5). Review: MERGE-NOW on 9fff16a (nits), nits fixed, **MERGE-NOW on f5c6ddf**. tsc clean; production build queued for when the load is under 18 |
+| 2 | Independent adversarial review of item 1's head | No | **Done** (see item 1) |
+| 3 | CP-12: Lato on sql2.ai. F-4 is ComplianceProof PR #29 (draft, c64986d); ComplianceProof said sites may open their PRs now | No (GO) | **Opened:** [#6](https://github.com/dbbuilder-org/sql2ai/pull/6), stacked on #5. FIX-FIRST on 5c5ebac (the CSS `@import` after `@tailwind` meant no web font ever loaded on sql2.ai), fixed with next/font, **MERGE-NOW on 9d2538d**. Must merge after ComplianceProof #29. Build queued after #5's |
 | 4 | PR #3 review nits (exact-match "Free" and "Team", test server on 127.0.0.1, 404 for directories without an index), then re-review | No | **Skipped tonight:** a push to #3 runs full CI (it targets `main`), and the hub asked at 01:56 to save the organization's last ~$100 of Actions budget |
 | 5 | Summary `docs/OVERNIGHT-SUMMARY-2026-12-29.md` | No | At 9:30 or when stopping |
 
