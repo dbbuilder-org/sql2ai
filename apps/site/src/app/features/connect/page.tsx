@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { CTASection } from '../../../components/marketing';
 
 export const metadata: Metadata = {
-  title: 'SQL Connect - Complete Data Layer Generation | SQL2.AI',
+  title: 'SQL Connect - Complete Data Layer Generation | SQL2.ai',
   description:
     'Generate type-safe APIs from your database schema. FastAPI, .NET Core, Node.js with SAGA pattern support and automatic maintenance.',
 };

@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { CTASection } from '../../../components/marketing';
 
 export const metadata: Metadata = {
-  title: 'SQL Tenant - Enterprise Multi-Tenancy | SQL2.AI',
+  title: 'SQL Tenant - Enterprise Multi-Tenancy | SQL2.ai',
   description:
     'Supabase-style multi-tenancy for SQL Server and PostgreSQL with Clerk integration. Standardized RLS patterns with complete data isolation.',
 };

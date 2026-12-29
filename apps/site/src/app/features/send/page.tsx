@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { CTASection } from '../../../components/marketing';
 
 export const metadata: Metadata = {
-  title: 'SQL Send - Database Messaging Platform | SQL2.AI',
+  title: 'SQL Send - Database Messaging Platform | SQL2.ai',
   description:
     'Send emails and SMS from SQL Server and PostgreSQL via SendGrid, Resend, and Twilio. Transactional outbox pattern for guaranteed delivery.',
 };

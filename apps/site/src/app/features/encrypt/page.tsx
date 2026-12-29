@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { CTASection } from '../../../components/marketing';
 
 export const metadata: Metadata = {
-  title: 'SQL Encrypt - Automated Encryption Management | SQL2.AI',
+  title: 'SQL Encrypt - Automated Encryption Management | SQL2.ai',
   description:
     'Automated key rotation, vault integration, TDE, and Always Encrypted management. Zero human interaction required for maintenance.',
 };

@@ -2,7 +2,7 @@ import { Metadata } from 'next';
 import Link from 'next/link';
 
 export const metadata: Metadata = {
-  title: 'SQL Monitor - Real-Time Database Monitoring | SQL2.AI',
+  title: 'SQL Monitor - Real-Time Database Monitoring | SQL2.ai',
   description:
     'Comprehensive monitoring dashboard for SQL Server and PostgreSQL. Track performance, connections, queries, and health metrics in real-time.',
 };
@@ -129,9 +129,9 @@ export default function MonitorPage() {
       <section className="py-20 bg-bg-primary">
         <div className="container">
           <div className="max-w-4xl mx-auto text-center">
-            <h2 className="text-h2 mb-6">Integrated with SQL2.AI Platform</h2>
+            <h2 className="text-h2 mb-6">Integrated with SQL2.ai Platform</h2>
             <p className="text-text-secondary mb-12">
-              SQL Monitor provides the observability foundation for the entire SQL2.AI platform.
+              SQL Monitor provides the observability foundation for the entire SQL2.ai platform.
             </p>
             <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
               {[

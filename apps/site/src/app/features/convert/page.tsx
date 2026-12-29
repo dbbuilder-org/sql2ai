@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { CTASection } from '../../../components/marketing';
 
 export const metadata: Metadata = {
-  title: 'SQL Convert - Cross-Platform Database Migration | SQL2.AI',
+  title: 'SQL Convert - Cross-Platform Database Migration | SQL2.ai',
   description:
     'AI-powered database migration between SQL Server and PostgreSQL with automated code translation, Azure Functions generation, and intelligent dependency resolution.',
 };

@@ -3,7 +3,7 @@ import { DraftLegalPage } from '../../components/legal/DraftLegalPage';
 
 export const metadata: Metadata = {
   title: 'Privacy Policy',
-  description: 'How SQL2.AI handles information collected on sql2.ai.',
+  description: 'How SQL2.ai handles information collected on sql2.ai.',
   robots: { index: false, follow: true },
 };
 
@@ -12,8 +12,8 @@ export default function PrivacyPage(): JSX.Element {
   return (
     <DraftLegalPage title="Privacy Policy">
       <p>
-        This policy describes how <mark>DBBuilder, Inc., doing business as ServiceVision</mark> (&ldquo;SQL2.AI,&rdquo;
-        &ldquo;we&rdquo;) handles information collected through the website sql2.ai. <mark>The SQL2.AI application and
+        This policy describes how <mark>DBBuilder, Inc., doing business as ServiceVision</mark> (&ldquo;SQL2.ai,&rdquo;
+        &ldquo;we&rdquo;) handles information collected through the website sql2.ai. <mark>The SQL2.ai application and
         its handling of database connections and customer data will be covered by a separate policy.</mark>
       </p>
 

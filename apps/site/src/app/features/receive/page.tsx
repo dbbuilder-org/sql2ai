@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { CTASection } from '../../../components/marketing';
 
 export const metadata: Metadata = {
-  title: 'SQL Receive - Secure Inbound Gateway | SQL2.AI',
+  title: 'SQL Receive - Secure Inbound Gateway | SQL2.ai',
   description:
     'Secure inbound gateway for files, APIs, and emails with malware scanning, data leak detection, and SQL injection prevention.',
 };

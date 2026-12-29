@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { getAllPosts } from '@/lib/blog';
 
 export const metadata: Metadata = {
-  title: 'Blog - SQL2.AI',
+  title: 'Blog - SQL2.ai',
   description:
     'Educational articles on database development, AI-powered SQL tools, performance optimization, compliance, and more.',
 };
@@ -29,7 +29,7 @@ export default async function BlogPage() {
         <div className="container">
           <div className="max-w-4xl mx-auto text-center">
             <h1 className="text-h1 mb-6">
-              SQL2.AI <span className="gradient-text">Blog</span>
+              SQL2.ai <span className="gradient-text">Blog</span>
             </h1>
             <p className="text-xl text-text-secondary mb-8 max-w-2xl mx-auto">
               Educational articles on database development, AI-powered SQL tools, performance

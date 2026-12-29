@@ -7,7 +7,7 @@ export function IntegrationShowcase(): JSX.Element {
         <div className="max-w-3xl mx-auto text-center mb-16">
           <h2 className="text-h2 text-text-primary mb-4">Works Where You Work</h2>
           <p className="text-lg text-text-secondary">
-            Integrate SQL2.AI into your existing workflow—CLI, MCP for Claude, IDE extensions, and CI/CD pipelines.
+            Integrate SQL2.ai into your existing workflow—CLI, MCP for Claude, IDE extensions, and CI/CD pipelines.
           </p>
         </div>
 
@@ -72,7 +72,7 @@ Suggestions:
                   </div>
                   <div className="flex-1 bg-bg-surface border border-border rounded-lg p-3">
                     <p className="text-small text-text-secondary mb-2">
-                      I&apos;ve analyzed the Orders table using SQL2.AI. Here are my findings:
+                      I&apos;ve analyzed the Orders table using SQL2.ai. Here are my findings:
                     </p>
                     <ul className="text-small text-text-secondary space-y-1">
                       <li className="flex items-start gap-2">

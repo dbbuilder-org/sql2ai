@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { CTASection } from '../../../components/marketing';
 
 export const metadata: Metadata = {
-  title: 'SQL Agent - Autonomous AI Database Operations | SQL2.AI',
+  title: 'SQL Agent - Autonomous AI Database Operations | SQL2.ai',
   description:
     'Agentic AI that autonomously performs DBA, analysis, auditing, and optimization tasks based on context and compliance requirements.',
 };

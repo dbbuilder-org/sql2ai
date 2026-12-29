@@ -41,7 +41,7 @@ export async function getAllPosts(): Promise<BlogPost[]> {
         title: data.title || slug,
         excerpt: data.excerpt || content.slice(0, 160) + '...',
         date: data.date || new Date().toISOString(),
-        author: data.author || 'SQL2.AI Team',
+        author: data.author || 'SQL2.ai Team',
         category: data.category || 'General',
         tags: data.tags || [],
         featured: data.featured || false,

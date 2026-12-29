@@ -1,5 +1,5 @@
 #!/bin/bash
-# Build script for SQL2.AI site
+# Build script for SQL2.ai site
 # Version is computed in next.config.js at build time
 
 echo "=== Starting Build ==="

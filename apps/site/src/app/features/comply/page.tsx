@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { CTASection } from '../../../components/marketing';
 
 export const metadata: Metadata = {
-  title: 'SQL Comply - Automated Compliance Checking | SQL2.AI',
+  title: 'SQL Comply - Automated Compliance Checking | SQL2.ai',
   description:
     'Automated SOC 2, HIPAA, PCI-DSS, GDPR, and FERPA compliance checking with PII detection and evidence collection.',
 };

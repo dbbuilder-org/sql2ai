@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { CTASection } from '../../../components/marketing';
 
 export const metadata: Metadata = {
-  title: 'SQL Optimize - AI-Powered Performance Analysis | SQL2.AI',
+  title: 'SQL Optimize - AI-Powered Performance Analysis | SQL2.ai',
   description:
     'Deep performance analysis with Query Store integration, wait statistics, and AI-driven remediation suggestions.',
 };

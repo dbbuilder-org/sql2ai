@@ -34,7 +34,7 @@ test.describe('Features Page', () => {
   test('should display database-first philosophy section', async ({ page }) => {
     await expect(page.getByText('Database-First Philosophy')).toBeVisible();
     await expect(page.getByText('Traditional Approach')).toBeVisible();
-    await expect(page.getByText('SQL2.AI Approach')).toBeVisible();
+    await expect(page.getByText('SQL2.ai Approach')).toBeVisible();
   });
 
   test('should display integration section', async ({ page }) => {

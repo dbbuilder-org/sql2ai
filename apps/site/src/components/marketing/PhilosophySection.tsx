@@ -37,7 +37,7 @@ export function PhilosophySection(): JSX.Element {
             </ul>
           </div>
 
-          {/* SQL2.AI Approach */}
+          {/* SQL2.ai Approach */}
           <div className="card p-6 border-primary">
             <div className="flex items-center gap-3 mb-4">
               <div className="w-10 h-10 rounded-lg bg-success/10 flex items-center justify-center">
@@ -45,7 +45,7 @@ export function PhilosophySection(): JSX.Element {
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                 </svg>
               </div>
-              <h3 className="text-h5 text-text-primary">SQL2.AI Approach</h3>
+              <h3 className="text-h5 text-text-primary">SQL2.ai Approach</h3>
             </div>
             <ul className="space-y-3">
               {[
@@ -69,7 +69,7 @@ export function PhilosophySection(): JSX.Element {
           <blockquote className="text-xl md:text-2xl text-text-primary italic max-w-2xl mx-auto">
             &ldquo;Data models drive application objects, not the reverse.&rdquo;
           </blockquote>
-          <p className="mt-4 text-small text-text-muted">— The SQL2.AI Philosophy</p>
+          <p className="mt-4 text-small text-text-muted">— The SQL2.ai Philosophy</p>
         </div>
       </div>
     </section>

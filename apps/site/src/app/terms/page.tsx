@@ -14,20 +14,20 @@ export default function TermsPage(): JSX.Element {
     <DraftLegalPage title="Terms of Service">
       <p>
         These terms cover your use of the website sql2.ai (the &ldquo;site&rdquo;), operated by{' '}
-        <mark>DBBuilder, Inc., doing business as ServiceVision</mark> (&ldquo;SQL2.AI,&rdquo; &ldquo;we&rdquo;).{' '}
+        <mark>DBBuilder, Inc., doing business as ServiceVision</mark> (&ldquo;SQL2.ai,&rdquo; &ldquo;we&rdquo;).{' '}
         <mark>By using the site, you agree to them.</mark>
       </p>
 
       <h2>The site is information, not a subscription</h2>
       <p>
-        The site describes the SQL2.AI software and our consulting services. <mark>Use of the SQL2.AI application,
+        The site describes the SQL2.ai software and our consulting services. <mark>Use of the SQL2.ai application,
         subscriptions and consulting services are governed by separate terms or a written agreement, to be written.</mark>
       </p>
 
       <h2>Content</h2>
       <p>
         The site&apos;s content, including code examples, is provided for general information. Review any generated or
-        example SQL before running it against your databases. <mark>The content is owned by or licensed to SQL2.AI;
+        example SQL before running it against your databases. <mark>The content is owned by or licensed to SQL2.ai;
         ownership wording to be confirmed.</mark>
       </p>
 

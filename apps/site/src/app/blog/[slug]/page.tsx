@@ -14,12 +14,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   if (!post) {
     return {
-      title: 'Post Not Found - SQL2.AI Blog',
+      title: 'Post Not Found - SQL2.ai Blog',
     };
   }
 
   return {
-    title: `${post.title} - SQL2.AI Blog`,
+    title: `${post.title} - SQL2.ai Blog`,
     description: post.excerpt,
     openGraph: {
       title: post.title,
@@ -172,7 +172,7 @@ export default async function BlogPostPage({ params }: Props) {
           <div className="max-w-2xl mx-auto text-center">
             <h2 className="text-h3 mb-4">Ready to Transform Your Database Workflow?</h2>
             <p className="text-text-secondary mb-8">
-              See how SQL2.AI can automate and enhance your database development.
+              See how SQL2.ai can automate and enhance your database development.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Link href="/contact" className="btn-primary">

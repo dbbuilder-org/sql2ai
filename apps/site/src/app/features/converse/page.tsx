@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { CTASection } from '../../../components/marketing';
 
 export const metadata: Metadata = {
-  title: 'SQL Converse - Bidirectional AI Conversation | SQL2.AI',
+  title: 'SQL Converse - Bidirectional AI Conversation | SQL2.ai',
   description:
     'Two-way conversation bridge between SQL databases and AI systems. LangChain, LangGraph, and LiteLLM integration with PII protection.',
 };

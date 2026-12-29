@@ -7,8 +7,8 @@ import './globals.css';
 export const metadata: Metadata = {
   metadataBase: new URL('https://sql2.ai'),
   title: {
-    default: 'SQL2.AI - AI-Driven Database Development',
-    template: '%s | SQL2.AI',
+    default: 'SQL2.ai - AI-Driven Database Development',
+    template: '%s | SQL2.ai',
   },
   description:
     'Transform your database development with AI. The complete lifecycle platform for SQL Server and PostgreSQL—from schema analysis to deployment.',
@@ -24,27 +24,27 @@ export const metadata: Metadata = {
     'MCP',
     'Claude',
   ],
-  authors: [{ name: 'SQL2.AI' }],
-  creator: 'SQL2.AI',
+  authors: [{ name: 'SQL2.ai' }],
+  creator: 'SQL2.ai',
   openGraph: {
     type: 'website',
     locale: 'en_US',
     url: 'https://sql2.ai',
-    siteName: 'SQL2.AI',
-    title: 'SQL2.AI - AI-Driven Database Development',
+    siteName: 'SQL2.ai',
+    title: 'SQL2.ai - AI-Driven Database Development',
     description: 'The complete lifecycle platform for SQL Server and PostgreSQL',
     images: [
       {
         url: '/og-image.png',
         width: 1200,
         height: 630,
-        alt: 'SQL2.AI',
+        alt: 'SQL2.ai',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'SQL2.AI - AI-Driven Database Development',
+    title: 'SQL2.ai - AI-Driven Database Development',
     description: 'The complete lifecycle platform for SQL Server and PostgreSQL',
     images: ['/og-image.png'],
     creator: '@sql2ai',

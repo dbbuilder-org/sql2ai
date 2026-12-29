@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { CTASection } from '../../../components/marketing';
 
 export const metadata: Metadata = {
-  title: 'SQL Containerize - Database to Docker/Kubernetes | SQL2.AI',
+  title: 'SQL Containerize - Database to Docker/Kubernetes | SQL2.ai',
   description:
     'Automate database containerization from on-prem or cloud to Docker and Kubernetes with zero-downtime migration.',
 };

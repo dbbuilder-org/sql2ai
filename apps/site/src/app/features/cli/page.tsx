@@ -3,9 +3,9 @@ import Link from 'next/link';
 import { CTASection } from '../../../components/marketing';
 
 export const metadata: Metadata = {
-  title: 'SQL CLI - Command-Line Power Tools | SQL2.AI',
+  title: 'SQL CLI - Command-Line Power Tools | SQL2.ai',
   description:
-    'Full-featured CLI for SQL2.AI. Script migrations, run compliance checks, generate code, and integrate with CI/CD pipelines from your terminal.',
+    'Full-featured CLI for SQL2.ai. Script migrations, run compliance checks, generate code, and integrate with CI/CD pipelines from your terminal.',
 };
 
 export default function CLIPage(): JSX.Element {
@@ -43,7 +43,7 @@ export default function CLIPage(): JSX.Element {
             </div>
 
             <p className="text-xl text-text-secondary mb-8">
-              All of SQL2.AI from your terminal. Script migrations, run compliance checks, generate
+              All of SQL2.ai from your terminal. Script migrations, run compliance checks, generate
               TypeScript types, and integrate seamlessly with CI/CD pipelines.
             </p>
 
@@ -192,7 +192,7 @@ sql2ai codegen --lang typescript --watch`}</code>
           <div className="max-w-4xl mx-auto">
             <h2 className="text-h2 text-text-primary mb-4 text-center">CI/CD Integration</h2>
             <p className="text-text-secondary text-center mb-12">
-              Drop SQL2.AI CLI into your existing pipelines
+              Drop SQL2.ai CLI into your existing pipelines
             </p>
 
             <div className="space-y-8">
@@ -381,7 +381,7 @@ brew install sql2ai`}</code>
       {/* CTA */}
       <CTASection
         title="Ready to Automate Your Database Workflow?"
-        description="Install SQL CLI and bring SQL2.AI to your terminal in seconds."
+        description="Install SQL CLI and bring SQL2.ai to your terminal in seconds."
         primaryCTA={{ text: 'Get Started', href: '/docs/' }}
         secondaryCTA={{ text: 'View All Features', href: '/features/' }}
       />

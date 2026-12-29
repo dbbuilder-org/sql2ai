@@ -85,7 +85,7 @@ ${escapeHtml(body.message)}
 
         <hr style="margin-top: 32px; border: none; border-top: 1px solid #eee;" />
         <p style="color: #666; font-size: 12px; margin-top: 16px;">
-          This message was sent from the SQL2.AI contact form at ${new Date().toISOString()}
+          This message was sent from the SQL2.ai contact form at ${new Date().toISOString()}
         </p>
       </div>
     `;
@@ -103,17 +103,17 @@ Message:
 ${body.message}
 
 ---
-Sent from SQL2.AI contact form at ${new Date().toISOString()}
+Sent from SQL2.ai contact form at ${new Date().toISOString()}
     `.trim();
 
     // Send email via Resend if configured
     if (resend) {
       try {
         await resend.emails.send({
-          from: 'SQL2.AI <noreply@sql2.ai>',
+          from: 'SQL2.ai <noreply@sql2.ai>',
           to: ['info@servicevision.net'],
           replyTo: body.email,
-          subject: `[SQL2.AI Contact] ${body.subject}`,
+          subject: `[SQL2.ai Contact] ${body.subject}`,
           html: emailHtml,
           text: emailText,
         });

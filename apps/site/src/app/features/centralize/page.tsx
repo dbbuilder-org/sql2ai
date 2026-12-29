@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { CTASection } from '../../../components/marketing';
 
 export const metadata: Metadata = {
-  title: 'SQL Centralize - Multi-Tier Replication Platform | SQL2.AI',
+  title: 'SQL Centralize - Multi-Tier Replication Platform | SQL2.ai',
   description:
     'Foreign key aware, multi-tier replication with consolidation, distribution, and ETL variants. Minimally invasive for SQL Server and PostgreSQL.',
 };
