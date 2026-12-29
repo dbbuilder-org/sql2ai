@@ -208,7 +208,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Install SQL2AI CLI
+      - name: Install SQL2.ai CLI
         run: npm install -g @sql2ai/cli
 
       - name: Validate Migrations
