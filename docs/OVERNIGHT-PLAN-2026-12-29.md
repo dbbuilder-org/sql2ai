@@ -9,10 +9,10 @@ Brief: `/Users/admin/.claude/ccm-briefs/2026-12-29-overnight-run.md`. Started at
 
 | # | Item | Needs Chris? | Status |
 |---|---|---|---|
-| 1 | CP-13: SQL2.AI → SQL2.ai on every page, the logo text, titles and the share image. Draft PR stacked on #2 (the stack carries the footer and legal-page copy) | No (GO) | In progress |
+| 1 | CP-13: SQL2.AI → SQL2.ai on every page, the logo text, titles and the share image. Draft PR stacked on #2 (the stack carries the footer and legal-page copy) | No (GO) | **Opened:** [#5](https://github.com/dbbuilder-org/sql2ai/pull/5), 9fff16a; tsc clean; build and E2E wait for the load |
 | 2 | Independent adversarial review of item 1's head | No | |
-| 3 | CP-12: Lato on sql2.ai, after corp-plan's F-4 PR merges | No (GO, waits on corp-plan) | Waiting |
-| 4 | PR #3 review nits (exact-match "Free" and "Team", test server on 127.0.0.1, 404 for directories without an index), then re-review | No | |
+| 3 | CP-12: Lato on sql2.ai, after the F-4 change merges (FAMILY-BRAND.md belongs to the ComplianceProof session; corp-plan will send the PR number) | No (GO, waits on ComplianceProof) | Waiting |
+| 4 | PR #3 review nits (exact-match "Free" and "Team", test server on 127.0.0.1, 404 for directories without an index), then re-review | No | **Skipped tonight:** a push to #3 runs full CI (it targets `main`), and the hub asked at 01:56 to save the organization's last ~$100 of Actions budget |
 | 5 | Summary `docs/OVERNIGHT-SUMMARY-2026-12-29.md` | No | At 9:30 or when stopping |
 
 Not tonight: SQL2-1 to SQL2-7 (unanswered); all merges (each one deploys sql2.ai, and no tick names one).
