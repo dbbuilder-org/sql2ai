@@ -113,7 +113,7 @@ export function Footer(): JSX.Element {
           <div className="flex flex-col md:flex-row justify-between items-center gap-4">
             <div className="flex flex-col md:flex-row items-center gap-2 md:gap-4">
               <p className="text-small text-text-muted">
-                &copy; <CurrentYear buildYear={new Date().getFullYear()} /> SQL2.ai. SQL2.ai is a ServiceVision company.
+                &copy; <CurrentYear buildYear={new Date().getFullYear()} /> ServiceVision. All rights reserved.
               </p>
               <span className="text-xs text-text-muted/50">
                 {process.env.NEXT_PUBLIC_RENDER_GIT_COMMIT?.slice(0, 7) || 'dev'}
