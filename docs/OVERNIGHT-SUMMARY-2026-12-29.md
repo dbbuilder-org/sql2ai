@@ -8,8 +8,10 @@ New decision: [plans/2026-12-29-overnight-DECISIONS.md](plans/2026-12-29-overnig
 
 | What | PR | Head | Review | Tests |
 |---|---|---|---|---|
-| CP-13 B: SQL2.AI → SQL2.ai on every page, in titles, metadata, the logo text, the footer and the share image | [#5](https://github.com/dbbuilder-org/sql2ai/pull/5), stacked on #2 | f5c6ddf | MERGE-NOW (after the nits on 9fff16a were fixed) | tsc clean; production build passed at 03:13; 40 of 40 built pages say "SQL2.ai", none say "SQL2.AI" |
-| CP-12 A: Lato only (F-4), self-hosted through `next/font`; system monospace for code | [#6](https://github.com/dbbuilder-org/sql2ai/pull/6), stacked on #5 | 9d2538d | MERGE-NOW (after FIX-FIRST on 5c5ebac was fixed) | tsc clean; production build passed at 03:28; 6 Lato `.woff2` files, no Google Fonts import, no Inter or JetBrains Mono left |
+| CP-13 B: SQL2.AI → SQL2.ai on every page, in titles, metadata, the logo text, the footer and the share image | [#5](https://github.com/dbbuilder-org/sql2ai/pull/5), stacked on #2 | b6677b8 | MERGE-NOW on b6677b8 (nits on 9fff16a fixed; footer commit added at corp-plan's request) | tsc clean; production build passed at 03:13; 40 of 40 built pages say "SQL2.ai", none say "SQL2.AI" |
+| CP-12 A: Lato only (F-4), self-hosted through `next/font`; system monospace for code | [#6](https://github.com/dbbuilder-org/sql2ai/pull/6), stacked on #5 | 5ab433b | MERGE-NOW on 5ab433b (FIX-FIRST on 5c5ebac fixed; then rebased onto b6677b8, no content change) | tsc clean; production build passed at 03:28; 6 Lato `.woff2` files, no Google Fonts import, no Inter or JetBrains Mono left |
+
+**Footer (after the stop, 03:40):** corp-plan #35 (51e879a, Chris, December 29) changed the SQL2.ai footer to "© {year} ServiceVision. All rights reserved." #5 now uses it (b6677b8); the builds above ran before this one-line change, and tsc is clean on both new heads.
 
 **Found along the way:** sql2.ai has never loaded a web font. Its CSS `@import` came after the `@tailwind` directives,
 and browsers drop an `@import` in that position, so visitors see their system font today. #6 fixes this as a side
