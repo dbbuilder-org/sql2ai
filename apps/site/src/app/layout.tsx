@@ -1,8 +1,13 @@
 import type { Metadata } from 'next';
+import { Lato } from 'next/font/google';
 import { Header } from '../components/layout/Header';
 import { Footer } from '../components/layout/Footer';
 import { DatabaseDialectProvider } from '../contexts/DatabaseDialectContext';
 import './globals.css';
+
+// Family type (F-4, Lato only since December 29, 2026, corp-plan CP-12 A): Lato 400/700/900 for headings, the
+// wordmark, body text, UI, forms and tables; system monospace for code. Self-hosted by next/font.
+const lato = Lato({ variable: '--font-lato', subsets: ['latin'], weight: ['400', '700', '900'] });
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://sql2.ai'),
@@ -68,7 +73,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }): JSX.Element {
   return (
-    <html lang="en" className="dark">
+    <html lang="en" className={`dark ${lato.variable}`}>
       <body className="min-h-screen bg-bg-base text-text-primary antialiased">
         <DatabaseDialectProvider>
           <Header />
