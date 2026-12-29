@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { CTASection } from '../../../components/marketing';
 
 export const metadata: Metadata = {
-  title: 'SSMS Plugin - AI Inside SQL Server Management Studio | SQL2.AI',
+  title: 'SSMS Plugin - AI Inside SQL Server Management Studio | SQL2.ai',
   description:
     'Bring AI capabilities directly into SSMS. Inline suggestions, query optimization, and code generation without leaving your IDE.',
 };
@@ -175,7 +175,7 @@ export default function SSMSPage(): JSX.Element {
                 <div>
                   <h3 className="text-h5 text-text-primary mb-2">Install the Plugin</h3>
                   <p className="text-text-secondary">
-                    Download and install the SQL2.AI extension for SSMS 18 or 19. Takes less than
+                    Download and install the SQL2.ai extension for SSMS 18 or 19. Takes less than
                     a minute with our installer.
                   </p>
                 </div>
@@ -188,7 +188,7 @@ export default function SSMSPage(): JSX.Element {
                 <div>
                   <h3 className="text-h5 text-text-primary mb-2">Connect Your Account</h3>
                   <p className="text-text-secondary">
-                    Sign in with your SQL2.AI account to enable AI features. Your queries never leave
+                    Sign in with your SQL2.ai account to enable AI features. Your queries never leave
                     your network—only metadata is sent for analysis.
                   </p>
                 </div>
@@ -315,7 +315,7 @@ export default function SSMSPage(): JSX.Element {
       {/* CTA */}
       <CTASection
         title="Ready to Supercharge SSMS?"
-        description="Install the SQL2.AI plugin and bring AI directly into your SQL Server workflow."
+        description="Install the SQL2.ai plugin and bring AI directly into your SQL Server workflow."
         primaryCTA={{ text: 'Download Plugin', href: '/signup' }}
         secondaryCTA={{ text: 'View All Features', href: '/features/' }}
       />

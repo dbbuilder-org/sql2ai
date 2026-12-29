@@ -2,9 +2,9 @@ import { Metadata } from 'next';
 import { ModuleCard, ModuleGrid, modules, CTASection } from '../../components/marketing';
 
 export const metadata: Metadata = {
-  title: 'Features - SQL2.AI Modules',
+  title: 'Features - SQL2.ai Modules',
   description:
-    'Explore the 8 SQL2.AI modules: Orchestrator, Migrator, Version, Code, Writer, SSMS Plugin, Optimize, and Comply. Complete database development lifecycle coverage.',
+    'Explore the 8 SQL2.ai modules: Orchestrator, Migrator, Version, Code, Writer, SSMS Plugin, Optimize, and Comply. Complete database development lifecycle coverage.',
 };
 
 export default function FeaturesPage(): JSX.Element {
@@ -23,7 +23,7 @@ export default function FeaturesPage(): JSX.Element {
               <span className="gradient-text">Development Platform</span>
             </h1>
             <p className="text-lg text-text-secondary mb-8 max-w-2xl mx-auto">
-              SQL2.AI brings AI-powered sophistication to every stage of database development.
+              SQL2.ai brings AI-powered sophistication to every stage of database development.
               From monitoring and migrations to compliance and code generation—all in one platform.
             </p>
 
@@ -63,7 +63,7 @@ export default function FeaturesPage(): JSX.Element {
             <div className="text-center mb-16">
               <h2 className="text-h2 text-text-primary mb-4">Database-First Philosophy</h2>
               <p className="text-lg text-text-secondary">
-                While other AI tools treat databases as an afterthought, SQL2.AI puts them first.
+                While other AI tools treat databases as an afterthought, SQL2.ai puts them first.
               </p>
             </div>
 
@@ -90,12 +90,12 @@ export default function FeaturesPage(): JSX.Element {
                 </ul>
               </div>
 
-              {/* SQL2.AI */}
+              {/* SQL2.ai */}
               <div className="card p-6 border-success/30">
-                <h3 className="text-h5 text-success mb-4">SQL2.AI Approach</h3>
+                <h3 className="text-h5 text-success mb-4">SQL2.ai Approach</h3>
                 <div className="font-mono text-sm text-text-secondary space-y-2">
                   <p className="text-success">Database (source of truth)</p>
-                  <p className="pl-4">→ SQL2.AI Analysis</p>
+                  <p className="pl-4">→ SQL2.ai Analysis</p>
                   <p className="pl-8">→ Generated Code</p>
                   <p className="pl-12">→ Optimized Application</p>
                 </div>
@@ -122,7 +122,7 @@ export default function FeaturesPage(): JSX.Element {
           <div className="max-w-4xl mx-auto text-center mb-16">
             <h2 className="text-h2 text-text-primary mb-4">Works With Your Stack</h2>
             <p className="text-lg text-text-secondary">
-              SQL2.AI integrates seamlessly with your existing tools and workflows.
+              SQL2.ai integrates seamlessly with your existing tools and workflows.
             </p>
           </div>
 
@@ -240,7 +240,7 @@ export default function FeaturesPage(): JSX.Element {
       {/* CTA */}
       <CTASection
         title="Ready to Transform Your Database Workflow?"
-        description="Start using SQL2.AI today. Free for individual developers, with powerful features for teams."
+        description="Start using SQL2.ai today. Free for individual developers, with powerful features for teams."
         primaryCTA={{ text: 'Start Free Trial', href: '/signup' }}
         secondaryCTA={{ text: 'View Pricing', href: '/pricing' }}
       />

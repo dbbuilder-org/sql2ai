@@ -5,7 +5,7 @@ import { TerminalBlock } from '../../components/ui';
 export const metadata: Metadata = {
   title: 'Documentation',
   description:
-    'Learn how to use SQL2.AI for database development. Installation guides, API reference, and tutorials for SQL Server and PostgreSQL.',
+    'Learn how to use SQL2.ai for database development. Installation guides, API reference, and tutorials for SQL Server and PostgreSQL.',
 };
 
 interface DocCategory {
@@ -49,7 +49,7 @@ const categories: DocCategory[] = [
   },
   {
     title: 'MCP Integration',
-    description: 'Using SQL2.AI with Claude and other AI assistants.',
+    description: 'Using SQL2.ai with Claude and other AI assistants.',
     icon: (
       <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
@@ -79,7 +79,7 @@ const categories: DocCategory[] = [
   },
   {
     title: 'Features',
-    description: 'Deep dives into each SQL2.AI capability.',
+    description: 'Deep dives into each SQL2.ai capability.',
     icon: (
       <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />
@@ -118,7 +118,7 @@ export default function DocsPage(): JSX.Element {
           <div className="max-w-3xl mx-auto text-center mb-12">
             <h1 className="text-h1 text-text-primary mb-6">Documentation</h1>
             <p className="text-lg text-text-secondary">
-              Everything you need to master SQL2.AI for database development.
+              Everything you need to master SQL2.ai for database development.
             </p>
           </div>
 
@@ -169,7 +169,7 @@ export default function DocsPage(): JSX.Element {
                   </div>
                 </div>
                 <div className="flex-1">
-                  <h3 className="text-h5 text-text-primary mb-2">Install SQL2.AI</h3>
+                  <h3 className="text-h5 text-text-primary mb-2">Install SQL2.ai</h3>
                   <p className="text-small text-text-secondary mb-4">
                     Install the CLI tool globally using npm or your preferred package manager.
                   </p>
@@ -197,7 +197,7 @@ export default function DocsPage(): JSX.Element {
                     commands={[
                       {
                         command: 'sql2ai config init',
-                        output: `SQL2.AI Configuration Wizard
+                        output: `SQL2.ai Configuration Wizard
 
 ? Database type: PostgreSQL
 ? Connection string: postgres://user@localhost/mydb
@@ -255,7 +255,7 @@ Full report saved to ./sql2ai-report.html`
           <div className="max-w-3xl mx-auto text-center mb-12">
             <h2 className="text-h3 text-text-primary mb-4">Browse Documentation</h2>
             <p className="text-text-secondary">
-              Find guides, references, and tutorials for every part of SQL2.AI.
+              Find guides, references, and tutorials for every part of SQL2.ai.
             </p>
           </div>
 

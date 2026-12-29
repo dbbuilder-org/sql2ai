@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { CTASection } from '../../components/marketing';
 
 export const metadata: Metadata = {
-  title: 'Database & AI Consulting - SQL2.AI',
+  title: 'Database & AI Consulting - SQL2.ai',
   description:
     'Expert consulting at the intersection of AI, database development, compliance, and DBA practices. Transform your database operations with intelligent automation.',
 };
@@ -88,7 +88,7 @@ const engagementTypes = [
       'Hands-on implementation of AI-powered database solutions, from initial setup through production deployment and knowledge transfer.',
     deliverables: [
       'Solution architecture',
-      'Configured SQL2.AI deployment',
+      'Configured SQL2.ai deployment',
       'Custom integrations',
       'Team training',
       'Runbooks & documentation',
@@ -449,7 +449,7 @@ export default function ConsultingPage(): JSX.Element {
           <div className="max-w-4xl mx-auto">
             <div className="card p-8 md:p-12 bg-gradient-to-br from-primary/5 to-transparent">
               <blockquote className="text-xl md:text-2xl text-text-primary mb-6 italic">
-                &ldquo;SQL2.AI&apos;s consulting team helped us transform our database operations from reactive
+                &ldquo;SQL2.ai&apos;s consulting team helped us transform our database operations from reactive
                 firefighting to proactive, AI-driven management. We&apos;ve reduced incidents by 85% while
                 achieving SOC 2 Type II certification in half the expected time.&rdquo;
               </blockquote>

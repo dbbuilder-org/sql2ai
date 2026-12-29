@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { CTASection } from '../../../components/marketing';
 
 export const metadata: Metadata = {
-  title: 'SQL Code - Automated Review & Data Dictionary | SQL2.AI',
+  title: 'SQL Code - Automated Review & Data Dictionary | SQL2.ai',
   description:
     'Automated code review, release notes generation, and AI-driven data dictionary. Swagger for your database.',
 };

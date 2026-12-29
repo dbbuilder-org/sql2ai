@@ -25,7 +25,7 @@ const tiers: PricingTier[] = [
     name: 'Free',
     price: '$0',
     period: '/mo',
-    description: 'For individual developers exploring SQL2.AI',
+    description: 'For individual developers exploring SQL2.ai',
     icon: <Zap className="w-5 h-5" />,
     features: [
       '1 database connection',

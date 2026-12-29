@@ -2,7 +2,7 @@ import { Metadata } from 'next';
 import Link from 'next/link';
 
 export const metadata: Metadata = {
-  title: 'SQL Compare - AI Schema Comparison | SQL2.AI',
+  title: 'SQL Compare - AI Schema Comparison | SQL2.ai',
   description:
     'AI-powered hands-off comparison between databases. Generates modular, implementable sync scripts to align DDL and code across environments.',
 };

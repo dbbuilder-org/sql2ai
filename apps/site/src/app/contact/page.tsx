@@ -2,9 +2,9 @@ import { Metadata } from 'next';
 import { ContactForm } from '@/components/contact/ContactForm';
 
 export const metadata: Metadata = {
-  title: 'Contact Us - SQL2.AI',
+  title: 'Contact Us - SQL2.ai',
   description:
-    'Get in touch with the SQL2.AI team. Request a demo, ask questions, or discuss your database development needs.',
+    'Get in touch with the SQL2.ai team. Request a demo, ask questions, or discuss your database development needs.',
 };
 
 export default function ContactPage() {
@@ -18,7 +18,7 @@ export default function ContactPage() {
               Get in <span className="gradient-text">Touch</span>
             </h1>
             <p className="text-xl text-text-secondary mb-8 max-w-2xl mx-auto">
-              Have questions about SQL2.AI? Want to see a demo? We&apos;d love to hear from you.
+              Have questions about SQL2.ai? Want to see a demo? We&apos;d love to hear from you.
             </p>
           </div>
         </div>

@@ -32,7 +32,7 @@ export function Footer(): JSX.Element {
               <div className="w-8 h-8 rounded-lg bg-primary flex items-center justify-center">
                 <span className="text-white font-bold text-sm">S2</span>
               </div>
-              <span className="text-lg font-semibold text-text-primary">SQL2.AI</span>
+              <span className="text-lg font-semibold text-text-primary">SQL2.ai</span>
             </Link>
             <p className="mt-4 text-small text-text-muted">
               AI-powered database development for SQL Server and PostgreSQL.
@@ -113,7 +113,7 @@ export function Footer(): JSX.Element {
           <div className="flex flex-col md:flex-row justify-between items-center gap-4">
             <div className="flex flex-col md:flex-row items-center gap-2 md:gap-4">
               <p className="text-small text-text-muted">
-                &copy; <CurrentYear buildYear={new Date().getFullYear()} /> SQL2.AI. SQL2.AI is a ServiceVision company.
+                &copy; <CurrentYear buildYear={new Date().getFullYear()} /> ServiceVision. All rights reserved.
               </p>
               <span className="text-xs text-text-muted/50">
                 {process.env.NEXT_PUBLIC_RENDER_GIT_COMMIT?.slice(0, 7) || 'dev'}

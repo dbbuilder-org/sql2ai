@@ -3,7 +3,7 @@ import { DraftLegalPage } from '../../components/legal/DraftLegalPage';
 
 export const metadata: Metadata = {
   title: 'Security',
-  description: 'How to report a security issue in SQL2.AI.',
+  description: 'How to report a security issue in SQL2.ai.',
   robots: { index: false, follow: true },
 };
 
@@ -13,7 +13,7 @@ export default function SecurityPage(): JSX.Element {
     <DraftLegalPage title="Security">
       <h2>Reporting a vulnerability</h2>
       <p>
-        If you believe you have found a security issue in sql2.ai or the SQL2.AI software, please email{' '}
+        If you believe you have found a security issue in sql2.ai or the SQL2.ai software, please email{' '}
         <mark>info@servicevision.net</mark>. Include a description of the issue, the steps to reproduce it and the
         URLs or versions affected.
       </p>
@@ -24,7 +24,7 @@ export default function SecurityPage(): JSX.Element {
 
       <h2>How we protect your data</h2>
       <p>
-        <mark>A description of how SQL2.AI protects customer data and database connections is to be written and
+        <mark>A description of how SQL2.ai protects customer data and database connections is to be written and
         confirmed.</mark>
       </p>
     </DraftLegalPage>

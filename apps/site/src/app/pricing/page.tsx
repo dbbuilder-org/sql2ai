@@ -5,7 +5,7 @@ import { PricingTable, CTASection } from '../../components/marketing';
 export const metadata: Metadata = {
   title: 'Pricing',
   description:
-    'Simple, transparent pricing for SQL2.AI. Free for individual developers, with powerful plans for teams and enterprises.',
+    'Simple, transparent pricing for SQL2.ai. Free for individual developers, with powerful plans for teams and enterprises.',
 };
 
 interface FAQItem {
@@ -27,17 +27,17 @@ const faqs: FAQItem[] = [
   {
     question: 'What databases are supported?',
     answer:
-      'SQL2.AI currently supports PostgreSQL (9.6+) and SQL Server (2016+). We\'re actively working on support for MySQL and Oracle, coming in early 2025.',
+      'SQL2.ai currently supports PostgreSQL (9.6+) and SQL Server (2016+). We\'re actively working on support for MySQL and Oracle, coming in early 2025.',
   },
   {
     question: 'How does the Claude MCP integration work?',
     answer:
-      'SQL2.AI provides a Model Context Protocol (MCP) server that integrates directly with Claude. Once configured, Claude can access your database context, run analyses, and help with SQL tasks—all through natural conversation.',
+      'SQL2.ai provides a Model Context Protocol (MCP) server that integrates directly with Claude. Once configured, Claude can access your database context, run analyses, and help with SQL tasks—all through natural conversation.',
   },
   {
     question: 'Is my database data secure?',
     answer:
-      'Absolutely. SQL2.AI operates locally by default—your data never leaves your machine. For cloud features, all data is encrypted in transit and at rest, and we never store your actual database content, only metadata and analysis results.',
+      'Absolutely. SQL2.ai operates locally by default—your data never leaves your machine. For cloud features, all data is encrypted in transit and at rest, and we never store your actual database content, only metadata and analysis results.',
   },
   {
     question: 'What\'s included in the free plan?',

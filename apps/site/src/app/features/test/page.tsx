@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { CTASection } from '../../../components/marketing';
 
 export const metadata: Metadata = {
-  title: 'SQL Test - AI-Powered Database Testing | SQL2.AI',
+  title: 'SQL Test - AI-Powered Database Testing | SQL2.ai',
   description:
     'Generate and run database tests using tSQLt and pgTAP. AI-powered test generation, behavioral verification, and CI/CD integration.',
 };

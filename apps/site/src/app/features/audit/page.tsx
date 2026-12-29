@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { CTASection } from '../../../components/marketing';
 
 export const metadata: Metadata = {
-  title: 'SQL Audit - Tamper-Proof Audit Logging | SQL2.AI',
+  title: 'SQL Audit - Tamper-Proof Audit Logging | SQL2.ai',
   description:
     'Blockchain-level tamper-proofing for SQL Server audit logs. Presidio PII detection, AI severity scoring, and comprehensive telemetry.',
 };

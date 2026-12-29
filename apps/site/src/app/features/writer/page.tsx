@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { CTASection } from '../../../components/marketing';
 
 export const metadata: Metadata = {
-  title: 'SQL Writer - AI-Powered DDL & Stored Procedure Generation | SQL2.AI',
+  title: 'SQL Writer - AI-Powered DDL & Stored Procedure Generation | SQL2.ai',
   description:
     'Generate complete stored procedures, views, and functions with proper error handling, transactions, and security. Beyond text-to-SQL.',
 };

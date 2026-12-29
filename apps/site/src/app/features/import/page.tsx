@@ -2,7 +2,7 @@ import { Metadata } from 'next';
 import Link from 'next/link';
 
 export const metadata: Metadata = {
-  title: 'SQL Import - Intelligent Data Ingestion | SQL2.AI',
+  title: 'SQL Import - Intelligent Data Ingestion | SQL2.ai',
   description:
     'Smart data import from CSV, Excel, JSON, and external databases with automatic schema detection, validation, and transformation.',
 };

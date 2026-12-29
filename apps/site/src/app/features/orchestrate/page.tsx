@@ -3,9 +3,9 @@ import Link from 'next/link';
 import { CTASection } from '../../../components/marketing';
 
 export const metadata: Metadata = {
-  title: 'SQL Orchestrate - Unified Job Scheduling & Monitoring | SQL2.AI',
+  title: 'SQL Orchestrate - Unified Job Scheduling & Monitoring | SQL2.ai',
   description:
-    'Unified orchestration platform managing Azure Functions, Lambda, GCP Cloud Functions, and cron jobs. One scheduling platform for all SQL2.AI operations.',
+    'Unified orchestration platform managing Azure Functions, Lambda, GCP Cloud Functions, and cron jobs. One scheduling platform for all SQL2.ai operations.',
 };
 
 export default function OrchestratePage(): JSX.Element {
@@ -43,7 +43,7 @@ export default function OrchestratePage(): JSX.Element {
             </div>
 
             <p className="text-xl text-text-secondary mb-8">
-              The central orchestration platform for all SQL2.AI operations. Manage Azure Functions,
+              The central orchestration platform for all SQL2.ai operations. Manage Azure Functions,
               AWS Lambda, GCP Cloud Functions, and cron jobs from one unified interface with
               integrated monitoring in SQL Monitor.
             </p>
@@ -95,7 +95,7 @@ export default function OrchestratePage(): JSX.Element {
             <div className="card p-6">
               <h3 className="text-h5 text-text-primary mb-3">Module Operations</h3>
               <p className="text-text-secondary mb-4">
-                Schedule operations for all SQL2.AI modules from one place.
+                Schedule operations for all SQL2.ai modules from one place.
               </p>
               <ul className="space-y-2 text-small text-text-muted">
                 <li>Key rotation (SQL Encrypt)</li>
@@ -155,7 +155,7 @@ export default function OrchestratePage(): JSX.Element {
                           │
                           ▼
 ┌─────────────────────────────────────────────────────────────────┐
-│                    SQL2.AI MODULES                               │
+│                    SQL2.ai MODULES                               │
 │  ┌──────────┐ ┌──────────┐ ┌──────────┐ ┌──────────┐           │
 │  │ Encrypt  │ │  Comply  │ │Centralize│ │  Audit   │  ...     │
 │  └──────────┘ └──────────┘ └──────────┘ └──────────┘           │
@@ -268,9 +268,9 @@ jobs:
       <section className="section">
         <div className="container-wide">
           <div className="max-w-4xl mx-auto text-center">
-            <h2 className="text-h2 text-text-primary mb-4">Orchestrates All SQL2.AI Modules</h2>
+            <h2 className="text-h2 text-text-primary mb-4">Orchestrates All SQL2.ai Modules</h2>
             <p className="text-text-secondary mb-8">
-              One scheduling platform for every SQL2.AI operation
+              One scheduling platform for every SQL2.ai operation
             </p>
 
             <div className="grid md:grid-cols-4 gap-4">
@@ -290,7 +290,7 @@ jobs:
       {/* CTA */}
       <CTASection
         title="Unify Your Database Operations"
-        description="One scheduling platform for all SQL2.AI modules across Azure, AWS, GCP, and on-prem."
+        description="One scheduling platform for all SQL2.ai modules across Azure, AWS, GCP, and on-prem."
         primaryCTA={{ text: 'Start Free Trial', href: '/signup' }}
         secondaryCTA={{ text: 'View All Features', href: '/features/' }}
       />

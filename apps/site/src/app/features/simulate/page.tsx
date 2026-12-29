@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { CTASection } from '../../../components/marketing';
 
 export const metadata: Metadata = {
-  title: 'SQL Simulate - Synthetic Data Generation | SQL2.AI',
+  title: 'SQL Simulate - Synthetic Data Generation | SQL2.ai',
   description:
     'Generate realistic synthetic data from schema metadata. No source data required - create test environments from scratch.',
 };

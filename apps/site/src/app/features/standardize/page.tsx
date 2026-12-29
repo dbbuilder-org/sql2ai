@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { CTASection } from '../../../components/marketing';
 
 export const metadata: Metadata = {
-  title: 'SQL Standardize - Database Standards Enforcement | SQL2.AI',
+  title: 'SQL Standardize - Database Standards Enforcement | SQL2.ai',
   description:
     'Enforce naming conventions, coding standards, normalization rules, and best practices across your SQL Server and PostgreSQL databases.',
 };

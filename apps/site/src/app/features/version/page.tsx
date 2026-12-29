@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { CTASection } from '../../../components/marketing';
 
 export const metadata: Metadata = {
-  title: 'SQL Version - Git for Your Database | SQL2.AI',
+  title: 'SQL Version - Git for Your Database | SQL2.ai',
   description:
     'Track every change to every database object. Full history, blame, diff, and rollback for stored procedures, views, and functions.',
 };

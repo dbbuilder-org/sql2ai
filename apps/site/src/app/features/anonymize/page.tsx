@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { CTASection } from '../../../components/marketing';
 
 export const metadata: Metadata = {
-  title: 'SQL Anonymize - Secure Data Clean Room | SQL2.AI',
+  title: 'SQL Anonymize - Secure Data Clean Room | SQL2.ai',
   description:
     'Create anonymized copies of production data for development and testing. K-anonymity, data masking, and referential integrity preservation.',
 };

@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { CTASection } from '../../../components/marketing';
 
 export const metadata: Metadata = {
-  title: 'SQL Migrate - Database-First Migrations | SQL2.AI',
+  title: 'SQL Migrate - Database-First Migrations | SQL2.ai',
   description:
     'Generate code from your database, not the reverse. Auto-generate Dapper models, TypeScript types, and versioned migrations.',
 };

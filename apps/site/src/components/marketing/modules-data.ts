@@ -243,7 +243,7 @@ export const modules: Module[] = [
     name: 'SSMS Plugin',
     tagline: 'AI in Your IDE',
     description:
-      'Bring SQL2.AI directly into SQL Server Management Studio. Inline AI suggestions, query optimization, and execution plan analysis.',
+      'Bring SQL2.ai directly into SQL Server Management Studio. Inline AI suggestions, query optimization, and execution plan analysis.',
     icon: icons.ssms,
     color: colors.sqlserver,
     href: '/features/ssms/',
@@ -294,7 +294,7 @@ export const modules: Module[] = [
     name: 'SQL CLI',
     tagline: 'Command-Line Power Tools',
     description:
-      'Full-featured command-line interface for all SQL2.AI operations. Script migrations, run checks, generate code, and integrate with CI/CD pipelines.',
+      'Full-featured command-line interface for all SQL2.ai operations. Script migrations, run checks, generate code, and integrate with CI/CD pipelines.',
     icon: icons.cli,
     color: colors.lime,
     href: '/features/cli/',

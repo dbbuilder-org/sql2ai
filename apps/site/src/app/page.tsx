@@ -30,7 +30,7 @@ export default function HomePage(): JSX.Element {
               One Platform, Complete Coverage
             </h2>
             <p className="text-lg text-text-secondary">
-              SQL2.AI brings AI-powered sophistication to every stage of database development.
+              SQL2.ai brings AI-powered sophistication to every stage of database development.
             </p>
           </div>
 
@@ -76,7 +76,7 @@ export default function HomePage(): JSX.Element {
               The Complete Database Development Lifecycle
             </h2>
             <p className="text-lg text-text-secondary">
-              From initial analysis to production deployment—SQL2.AI covers every stage
+              From initial analysis to production deployment—SQL2.ai covers every stage
               of database development with AI-powered insights.
             </p>
           </div>

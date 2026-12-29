@@ -48,7 +48,7 @@ export function Header(): JSX.Element {
               <span className="text-white font-bold text-lg">S2</span>
             </motion.div>
             <span className="text-xl font-bold text-text-primary group-hover:text-primary transition-colors">
-              SQL2.AI
+              SQL2.ai
             </span>
           </Link>
 
