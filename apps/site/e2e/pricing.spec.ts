@@ -14,15 +14,15 @@ test.describe('Pricing Page', () => {
   test('should display all pricing tiers', async ({ page }) => {
     // Free tier
     await expect(page.locator('main').getByText('$0').first()).toBeVisible();
-    await expect(page.locator('main').getByText('Free').first()).toBeVisible();
+    await expect(page.locator('main').getByRole('heading', { name: 'Free', exact: true })).toBeVisible();
 
     // Professional tier
     await expect(page.locator('main').getByText('$29').first()).toBeVisible();
-    await expect(page.locator('main').getByText('Professional').first()).toBeVisible();
+    await expect(page.locator('main').getByRole('heading', { name: 'Professional', exact: true })).toBeVisible();
 
     // Team tier
     await expect(page.locator('main').getByText('$99').first()).toBeVisible();
-    await expect(page.locator('main').getByText('Team').first()).toBeVisible();
+    await expect(page.locator('main').getByRole('heading', { name: 'Team', exact: true })).toBeVisible();
   });
 
   test('should highlight most popular plan', async ({ page }) => {

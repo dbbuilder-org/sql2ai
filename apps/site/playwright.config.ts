@@ -11,7 +11,7 @@ export default defineConfig({
   workers: process.env.CI ? 1 : undefined,
   reporter: 'html',
   use: {
-    baseURL: `http://localhost:${port}`,
+    baseURL: `http://127.0.0.1:${port}`,
     trace: 'on-first-retry',
     screenshot: 'only-on-failure',
   },
@@ -41,7 +41,7 @@ export default defineConfig({
   // Render serves. apps/site has no package.json, so `npm run dev` never started a server.
   webServer: {
     command: `python3 e2e/static-server.py ${port} ../../dist/apps/site/.next`,
-    url: `http://localhost:${port}`,
+    url: `http://127.0.0.1:${port}`,
     reuseExistingServer: !process.env.CI,
     timeout: 120 * 1000,
   },
