@@ -8,33 +8,33 @@ test.describe('Home Page', () => {
   test('should display the hero section', async ({ page }) => {
     // Check main headline
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
-    await expect(page.getByText('Database Development')).toBeVisible();
-    await expect(page.getByText('Powered by AI')).toBeVisible();
+    await expect(page.locator('main').getByText('Database Development').first()).toBeVisible();
+    await expect(page.locator('main').getByText('Powered by AI').first()).toBeVisible();
   });
 
   test('should display the announcement badge', async ({ page }) => {
-    await expect(page.getByText('Now with Claude MCP Integration')).toBeVisible();
+    await expect(page.locator('main').getByText('Now with Claude MCP Integration').first()).toBeVisible();
   });
 
   test('should have CTA buttons', async ({ page }) => {
-    const startTrialBtn = page.getByRole('link', { name: /Start Free Trial/i });
-    const watchDemoBtn = page.getByRole('link', { name: /Watch Demo/i });
+    const startTrialBtn = page.getByRole('link', { name: /Start Free Trial/i }).first();
+    const watchDemoBtn = page.getByRole('link', { name: /Watch Demo|Request a Demo/i }).first();
 
     await expect(startTrialBtn).toBeVisible();
     await expect(watchDemoBtn).toBeVisible();
   });
 
   test('should display platform badges', async ({ page }) => {
-    await expect(page.getByText('PostgreSQL')).toBeVisible();
-    await expect(page.getByText('SQL Server')).toBeVisible();
-    await expect(page.getByText('Azure SQL')).toBeVisible();
+    await expect(page.locator('main').getByText('PostgreSQL').first()).toBeVisible();
+    await expect(page.locator('main').getByText('SQL Server').first()).toBeVisible();
+    await expect(page.locator('main').getByText('Azure SQL').first()).toBeVisible();
   });
 
   test('should display stats', async ({ page }) => {
-    await expect(page.getByText('26+')).toBeVisible();
-    await expect(page.getByText('AI Modules')).toBeVisible();
-    await expect(page.getByText('10x')).toBeVisible();
-    await expect(page.getByText('Faster Development')).toBeVisible();
+    await expect(page.locator('main').getByText('26+').first()).toBeVisible();
+    await expect(page.locator('main').getByText('AI Modules').first()).toBeVisible();
+    await expect(page.locator('main').getByText('10x').first()).toBeVisible();
+    await expect(page.locator('main').getByText('Faster Development').first()).toBeVisible();
   });
 
   test('should navigate to features page', async ({ page }) => {
@@ -58,8 +58,8 @@ test.describe('Home Page', () => {
   });
 
   test('should have login and signup links', async ({ page }) => {
-    await expect(page.getByRole('link', { name: /Log in/i })).toBeVisible();
-    await expect(page.getByRole('link', { name: /Start Free/i })).toBeVisible();
+    await expect(page.getByRole('link', { name: /Log in/i }).first()).toBeVisible();
+    await expect(page.getByRole('link', { name: /Start Free/i }).first()).toBeVisible();
   });
 });
 
@@ -78,8 +78,8 @@ test.describe('Home Page - Mobile', () => {
     await menuButton.click();
 
     // Check mobile navigation is visible
-    await expect(page.getByRole('link', { name: 'Features' })).toBeVisible();
-    await expect(page.getByRole('link', { name: 'Pricing' })).toBeVisible();
+    await expect(page.getByRole('link', { name: 'Features' }).first()).toBeVisible();
+    await expect(page.getByRole('link', { name: 'Pricing' }).first()).toBeVisible();
   });
 });
 

@@ -90,8 +90,12 @@ export function DatabaseDialectProvider({ children }: { children: React.ReactNod
       <DatabaseDialectContext.Provider
         value={{
           dialect: 'sqlserver',
-          setDialect: () => {},
-          toggle: () => {},
+          setDialect: () => {
+            // No-op until hydrated.
+          },
+          toggle: () => {
+            // No-op until hydrated.
+          },
           dialectLabel: 'SQL Server',
           dialectShort: 'T-SQL',
         }}

@@ -6,51 +6,51 @@ test.describe('Pricing Page', () => {
   });
 
   test('should display pricing header', async ({ page }) => {
-    await expect(page.getByText('Simple,')).toBeVisible();
-    await expect(page.getByText('Transparent')).toBeVisible();
-    await expect(page.getByText('Pricing')).toBeVisible();
+    await expect(page.locator('main').getByText('Simple,').first()).toBeVisible();
+    await expect(page.locator('main').getByText('Transparent').first()).toBeVisible();
+    await expect(page.locator('main').getByText('Pricing').first()).toBeVisible();
   });
 
   test('should display all pricing tiers', async ({ page }) => {
     // Free tier
-    await expect(page.getByText('$0')).toBeVisible();
-    await expect(page.getByText('Free')).toBeVisible();
+    await expect(page.locator('main').getByText('$0').first()).toBeVisible();
+    await expect(page.locator('main').getByRole('heading', { name: 'Free', exact: true })).toBeVisible();
 
     // Professional tier
-    await expect(page.getByText('$29')).toBeVisible();
-    await expect(page.getByText('Professional')).toBeVisible();
+    await expect(page.locator('main').getByText('$29').first()).toBeVisible();
+    await expect(page.locator('main').getByRole('heading', { name: 'Professional', exact: true })).toBeVisible();
 
     // Team tier
-    await expect(page.getByText('$99')).toBeVisible();
-    await expect(page.getByText('Team')).toBeVisible();
+    await expect(page.locator('main').getByText('$99').first()).toBeVisible();
+    await expect(page.locator('main').getByRole('heading', { name: 'Team', exact: true })).toBeVisible();
   });
 
   test('should highlight most popular plan', async ({ page }) => {
-    await expect(page.getByText('Most Popular')).toBeVisible();
+    await expect(page.locator('main').getByText('Most Popular').first()).toBeVisible();
   });
 
   test('should display features for each tier', async ({ page }) => {
     // Free tier features
-    await expect(page.getByText('1 database connection')).toBeVisible();
-    await expect(page.getByText('Community support')).toBeVisible();
+    await expect(page.locator('main').getByText('1 database connection').first()).toBeVisible();
+    await expect(page.locator('main').getByText('Community support').first()).toBeVisible();
 
     // Professional tier features
-    await expect(page.getByText('5 database connections')).toBeVisible();
-    await expect(page.getByText('Unlimited query optimizations')).toBeVisible();
+    await expect(page.locator('main').getByText('5 database connections').first()).toBeVisible();
+    await expect(page.locator('main').getByText('Unlimited query optimizations').first()).toBeVisible();
 
     // Team tier features
-    await expect(page.getByText('Team collaboration')).toBeVisible();
-    await expect(page.getByText('SSO authentication')).toBeVisible();
+    await expect(page.locator('main').getByText('Team collaboration').first()).toBeVisible();
+    await expect(page.locator('main').getByText('SSO authentication').first()).toBeVisible();
   });
 
   test('should have CTA buttons for each tier', async ({ page }) => {
-    await expect(page.getByRole('link', { name: /Get Started Free/i })).toBeVisible();
+    await expect(page.getByRole('link', { name: /Get Started Free/i }).first()).toBeVisible();
     await expect(page.getByRole('link', { name: /Start Free Trial/i }).first()).toBeVisible();
   });
 
   test('should display enterprise CTA', async ({ page }) => {
-    await expect(page.getByText('Need Enterprise Features?')).toBeVisible();
-    await expect(page.getByRole('link', { name: /Contact Sales/i })).toBeVisible();
+    await expect(page.locator('main').getByText('Need Enterprise Features?').first()).toBeVisible();
+    await expect(page.getByRole('link', { name: /Contact Sales/i }).first()).toBeVisible();
   });
 });
 

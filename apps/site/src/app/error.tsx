@@ -25,7 +25,7 @@ export default function Error({
           </h2>
         </div>
         <p className="text-text-secondary">
-          We've been notified about this issue and are working on a fix.
+          Please try again. If it keeps happening, let us know at info@servicevision.net.
         </p>
         <div className="flex gap-4 justify-center pt-4">
           <button

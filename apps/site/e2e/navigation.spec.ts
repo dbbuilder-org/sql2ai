@@ -7,7 +7,7 @@ test.describe('Site Navigation', () => {
     for (const url of pages) {
       await page.goto(url);
       await expect(page.locator('header')).toBeVisible();
-      await expect(page.getByRole('link', { name: /SQL2\.AI/i })).toBeVisible();
+      await expect(page.getByRole('link', { name: /SQL2\.AI/i }).first()).toBeVisible();
     }
   });
 
@@ -40,17 +40,17 @@ test.describe('Site Navigation', () => {
 
 test.describe('404 Page', () => {
   test('should display 404 for non-existent pages', async ({ page }) => {
-    await page.goto('/non-existent-page-12345');
-    await expect(page.getByText(/404|not found/i)).toBeVisible();
+    const response = await page.goto('/non-existent-page-12345');
+    expect(response?.status()).toBe(404);
+    // The site's own 404 page (Next.js default text, inside the site layout), not the file server's.
+    await expect(page.getByText('This page could not be found.')).toBeVisible();
   });
 
   test('should have link back to home', async ({ page }) => {
     await page.goto('/non-existent-page-12345');
-    const homeLink = page.getByRole('link', { name: /home|back/i });
-    if (await homeLink.count() > 0) {
-      await homeLink.first().click();
-      await expect(page).toHaveURL('/');
-    }
+    // The 404 page keeps the site header, whose logo links home.
+    await page.getByRole('banner').getByRole('link', { name: /SQL2\.AI/i }).first().click();
+    await expect(page).toHaveURL('/');
   });
 });
 

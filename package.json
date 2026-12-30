@@ -27,6 +27,7 @@
     "packages/*"
   ],
   "devDependencies": {
+    "@axe-core/playwright": "^4.11.0",
     "@nx/devkit": "^19.0.0",
     "@nx/eslint": "^19.0.0",
     "@nx/eslint-plugin": "^19.0.0",
@@ -37,6 +38,7 @@
     "@nx/react": "^19.0.0",
     "@nx/vite": "^19.0.0",
     "@nx/workspace": "^19.0.0",
+    "@playwright/test": "^1.66.1",
     "@types/node": "^20.19.27",
     "@types/react": "^18.3.27",
     "@types/react-dom": "^18.3.7",

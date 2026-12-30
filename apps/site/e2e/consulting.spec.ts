@@ -7,7 +7,7 @@ test.describe('Consulting Page', () => {
 
   test('should display consulting hero', async ({ page }) => {
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
-    await expect(page.getByText(/Database Consulting/i)).toBeVisible();
+    await expect(page.getByRole('heading', { level: 1 })).toContainText(/AI, Databases & Compliance/);
   });
 
   test('should display service offerings', async ({ page }) => {
@@ -35,6 +35,6 @@ test.describe('Consulting Page', () => {
 
   test('should display engagement process', async ({ page }) => {
     // Look for process/phase sections
-    await expect(page.getByText(/Discovery|Assessment|Phase/i).first()).toBeVisible();
+    await expect(page.locator('main').getByText(/Discovery|Assessment|Phase/i).first()).toBeVisible();
   });
 });

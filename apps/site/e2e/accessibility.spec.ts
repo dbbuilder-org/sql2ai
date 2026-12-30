@@ -1,10 +1,25 @@
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
+import type { Page } from '@playwright/test';
+
+// The pages fade content in (framer-motion). Scanning mid-fade reports half-transparent text as low contrast, so
+// scroll once through the page to trigger in-view animations, then let them finish.
+async function waitForAnimations(page: Page): Promise<void> {
+  await page.evaluate(async () => {
+    for (let y = 0; y < document.body.scrollHeight; y += window.innerHeight / 2) {
+      window.scrollTo(0, y);
+      await new Promise((r) => setTimeout(r, 50));
+    }
+    window.scrollTo(0, 0);
+  });
+  await page.waitForTimeout(1500);
+}
 
 test.describe('Accessibility', () => {
   test('home page should have no critical accessibility violations', async ({ page }) => {
     await page.goto('/');
 
+    await waitForAnimations(page);
     const accessibilityScanResults = await new AxeBuilder({ page })
       .withTags(['wcag2a', 'wcag2aa'])
       .analyze();
@@ -20,6 +35,7 @@ test.describe('Accessibility', () => {
   test('features page should have no critical accessibility violations', async ({ page }) => {
     await page.goto('/features');
 
+    await waitForAnimations(page);
     const accessibilityScanResults = await new AxeBuilder({ page })
       .withTags(['wcag2a', 'wcag2aa'])
       .analyze();
@@ -34,6 +50,7 @@ test.describe('Accessibility', () => {
   test('pricing page should have no critical accessibility violations', async ({ page }) => {
     await page.goto('/pricing');
 
+    await waitForAnimations(page);
     const accessibilityScanResults = await new AxeBuilder({ page })
       .withTags(['wcag2a', 'wcag2aa'])
       .analyze();

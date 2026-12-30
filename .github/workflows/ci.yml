@@ -30,7 +30,7 @@ jobs:
         run: npm ci
 
       - name: Lint
-        run: npx nx lint site && npx nx lint app
+        run: npx nx lint site && npx nx lint @sql2ai/app
 
   frontend-build:
     name: Frontend Build
@@ -54,7 +54,7 @@ jobs:
           NEXT_PUBLIC_RENDER_GIT_COMMIT: ${{ github.sha }}
 
       - name: Build App
-        run: npx nx build app --configuration=production
+        run: npx nx build @sql2ai/app --configuration=production
 
   frontend-test:
     name: Frontend E2E Tests
