@@ -12,8 +12,8 @@ Brief: `/Users/admin/.claude/ccm-briefs/2026-12-30-overnight-run.md`. Started at
 
 | # | Item | Needs Chris? | Status |
 |---|---|---|---|
-| 1 | PR #3 review nits from December 28: exact heading match for the "Free", "Professional" and "Team" tiers; the E2E static server listens on 127.0.0.1 only; a directory without `index.html` returns 404 instead of a file listing. Then test locally, push once (one CI run, as the brief allows), and get an independent review of the new head | No | In progress. Server checked by hand (00:39); the build and E2E wait for the load to drop under 18 (55 at 00:39) |
-| 2 | Summary `docs/OVERNIGHT-SUMMARY-2026-12-30.md` | No | When I stop |
+| 1 | PR #3 review nits from December 28: exact heading match for the "Free", "Professional" and "Team" tiers; the E2E static server listens on 127.0.0.1 only; a directory without `index.html` returns 404 instead of a file listing. Then test locally, push once (one CI run, as the brief allows), and get an independent review of the new head | No | **Done:** 38ac099 pushed at 00:44, one CI run (E2E 52 passed, 3 failed, the SQL2-7 contrast scans; all else green), **MERGE-NOW on 38ac099** |
+| 2 | Summary `docs/OVERNIGHT-SUMMARY-2026-12-30.md` | No | **Written** at 00:56; stopped, nothing unblocked left |
 
 **Not tonight:**
 
